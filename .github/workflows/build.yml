@@ -21,6 +21,8 @@ jobs:
           git checkout 21a3c86ff729dd609203413358b8a568a10a94eb
           git submodule update --init --recursive
           git apply --verbose ../patch-repo/RawLens_full_zh.patch
+          # 修复 JxlSettingsSection.kt 中非 Activity 类的裸调 getString（补丁里的 4 处）
+          sed -i 's/kit.sectionDesc(getString(/kit.sectionDesc(activity.getString(/g' app/src/main/java/com/matthew/rawlens/JxlSettingsSection.kt
           # compileSdk 37 的 platform 包尚未进入 Google 稳定仓库（最高 36），
           # 云端临时降到 36 以产出验证用 APK。源码无任何 API 37 特有调用，安全。
           sed -i 's/compileSdk = 37/compileSdk = 36/' app/build.gradle.kts
