@@ -216,7 +216,7 @@ index 3bff74b..02144fb 100644
                      when {
                          p.toggle -> kit.content.addView(SettingsSwitch(activity).apply {
 diff --git a/app/src/main/java/com/matthew/rawlens/JxlSettingsSection.kt b/app/src/main/java/com/matthew/rawlens/JxlSettingsSection.kt
-index a8d5743..621b071 100644
+index a8d5743..a55cc04 100644
 --- a/app/src/main/java/com/matthew/rawlens/JxlSettingsSection.kt
 +++ b/app/src/main/java/com/matthew/rawlens/JxlSettingsSection.kt
 @@ -20,7 +20,7 @@ internal fun SettingsKit.showJxlSettings(
@@ -224,7 +224,7 @@ index a8d5743..621b071 100644
      }
      if (!NativeJxlEncoder.isAvailable()) {
 -        kit.content.addView(kit.sectionDesc("The JXL encoder is unavailable in this build."))
-+        kit.content.addView(kit.sectionDesc(getString(R.string.s3_desc_154)))
++        kit.content.addView(kit.sectionDesc(activity.getString(R.string.s3_desc_154)))
      }
      kit.content.addView(Button(activity).apply {
          fun refresh() {
@@ -234,8 +234,8 @@ index a8d5743..621b071 100644
      })
 -    kit.content.addView(kit.sectionDesc("SDR is the classic still. HDR PQ keeps scene highlights above SDR white as true HDR (ST2084, 10+ bit, needs an HDR display); the AgX look stays shared."))
 -    kit.content.addView(kit.sectionDesc("Stills carry EXIF/XMP: Ultra HDR gainmaps apply to JPEG output only, and the AgX photo look below is shared."))
-+    kit.content.addView(kit.sectionDesc(getString(R.string.s3_desc_134)))
-+    kit.content.addView(kit.sectionDesc(getString(R.string.s3_desc_148)))
++    kit.content.addView(kit.sectionDesc(activity.getString(R.string.s3_desc_134)))
++    kit.content.addView(kit.sectionDesc(activity.getString(R.string.s3_desc_148)))
      // Declared pixel-type-first: the depth cycler below toggles its
      // visibility (darktable shows it for 16-bit only).
      val pixelTypeButton = Button(activity).apply {
@@ -244,7 +244,7 @@ index a8d5743..621b071 100644
      kit.content.addView(depthButton)
      kit.content.addView(pixelTypeButton)
 -    kit.content.addView(kit.sectionDesc("Pixel type applies to 16-bit only (darktable parity): unsigned integer, or half-precision float. 32-bit is always float."))
-+    kit.content.addView(kit.sectionDesc(getString(R.string.s3_desc_104)))
++    kit.content.addView(kit.sectionDesc(activity.getString(R.string.s3_desc_104)))
      fun jxlQualityLabel(quality: Int): String =
          if (currentJxlSettings.copy(quality = quality).isLossless) "JXL quality: lossless" else "JXL quality: $quality%"
      var jxlQuality = currentJxlSettings.quality.coerceIn(
@@ -1915,274 +1915,9 @@ index 28a8e3f..98225b1 100644
          }
          return null // Lens discovery checks RAW routes after camera permission is granted.
      }
-diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-new file mode 100644
-index 0000000..d2b80f7
---- /dev/null
-+++ b/app/src/main/res/values/strings.xml
-@@ -0,0 +1,259 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<!-- SPDX-FileCopyrightText: 2026 RawLens contributors -->
-+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-+<!-- Default (English) strings. zh-CN translations live in values-zh-rCN/strings.xml. -->
-+<resources>
-+    <!-- Settings home / category list -->
-+    <string name="settings_title">Settings</string>
-+    <string name="settings_category_general">General</string>
-+    <string name="settings_category_general_summary">RAW capture, viewfinder, location, backup &amp; restore</string>
-+
-+    <!-- Settings > General: Shutter -->
-+    <string name="settings_general_shutter">Shutter</string>
-+    <string name="settings_general_shutter_sound">Shutter sound</string>
-+    <string name="settings_general_vibration_strength">Vibration strength: %1$d%%</string>
-+    <string name="settings_general_photo_vibration">Photo vibration</string>
-+    <string name="settings_general_photo_vibration_strength">Photo vibration strength</string>
-+
-+    <!-- Settings > General: RAW capture -->
-+    <string name="settings_general_raw_capture">RAW capture</string>
-+
-+    <!-- Settings > General: Viewfinder -->
-+    <string name="settings_general_viewfinder">Viewfinder</string>
-+
-+    <!-- Settings > General: Focus assist -->
-+    <string name="settings_general_focus_assist">Focus assist</string>
-+    <string name="settings_general_focus_peaking">Focus peaking</string>
-+    <string name="settings_general_focus_magnifier">Focus magnifier</string>
-+    <string name="settings_general_peaking_color">Peaking color</string>
-+    <string name="settings_general_peaking_color_value">Peaking color: %1$s</string>
-+
-+    <!-- Settings > General: Location -->
-+    <string name="settings_general_location">Location</string>
-+    <string name="settings_general_save_gps_location">Save GPS location (photos + MP4 video)</string>
-+
-+    <!-- Settings > General: Battery -->
-+    <string name="settings_general_battery">Battery</string>
-+    <string name="settings_general_pause_camera">Pause camera while in Settings</string>
-+
-+    <!-- Settings > General: Backup &amp; restore (collapsed sub-page label) -->
-+    <string name="settings_general_backup_restore">Backup &amp; restore</string>
-+    <string name="welcome_camera_off">Camera access is off for RawLens. Turn it on in Settings → Permissions.</string>
-+    <string name="welcome_camera_needed">RawLens needs the camera to shoot. Nothing leaves your phone.</string>
-+    <string name="welcome_open_settings">Open settings</string>
-+    <string name="welcome_allow_camera">Allow camera</string>
-+    <string name="welcome_android11_required">RawLens needs Android 11 or newer.</string>
-+    <string name="about_app_information">App information</string>
-+    <string name="about_version_unknown">unknown</string>
-+    <string name="about_licenses">Licenses</string>
-+    <string name="about_open_source_notices">Open-source notices</string>
-+    <string name="about_third_party_credits">Third-party credits and license terms</string>
-+    <string name="about_open_source_licences">Open-source licences</string>
-+    <string name="about_close">Close</string>
-+    <string name="about_gpl_v3">GNU General Public License v3</string>
-+    <string name="about_updates">Updates</string>
-+    <string name="about_check_for_updates">Check for updates</string>
-+    <string name="about_check_on_startup">Check for updates on startup</string>
-+    <string name="about_update_desc">Compares the installed version against the latest GitHub release (matthew777777/RawLens), at most once a day. Download fetches the release APK in the app and opens the system installer; nothing is uploaded.</string>
-+    <string name="consent_check_on_startup">Check for updates on startup</string>
-+    <string name="consent_description">RawLens compares the installed version against the latest GitHub release (matthew777777/RawLens), at most once a day. Only the public release info is fetched; nothing is uploaded.\n\nOff means fully offline: the app never contacts the network on its own. You can change this anytime under Settings → About.</string>
-+    <string name="consent_keep_up_to_date">Keep RawLens up to date?</string>
-+    <string name="consent_confirm">Confirm</string>
-+    <string name="update_checking">CHECKING FOR UPDATES…</string>
-+    <string name="update_up_to_date">RAWLENS IS UP TO DATE</string>
-+    <string name="update_check_failed">UPDATE CHECK FAILED • %1$s</string>
-+    <string name="update_release_notes_fallback">See the release page for details.</string>
-+    <string name="update_available_title">Update available</string>
-+    <string name="update_install">Install</string>
-+    <string name="update_download">Download</string>
-+    <string name="update_later">Later</string>
-+    <string name="update_skip_version">Skip this version</string>
-+    <string name="update_download_failed">UPDATE DOWNLOAD FAILED</string>
-+    <string name="update_starting_download">Starting download…</string>
-+    <string name="update_downloading_title">Downloading RawLens %1$s</string>
-+    <string name="update_cancel">Cancel</string>
-+    <string name="update_download_cancelled">UPDATE DOWNLOAD CANCELLED</string>
-+    <string name="update_installing">INSTALLING UPDATE…</string>
-+    <string name="update_cannot_open_install">CANNOT OPEN INSTALL SETTINGS</string>
-+    <string name="update_install_failed">UPDATE INSTALL FAILED • %1$s</string>
-+    <string name="update_link_unavailable">UPDATE LINK UNAVAILABLE</string>
-+    <string name="update_no_browser">NO BROWSER TO OPEN UPDATE</string>
-+    <string name="s3_title_065">File format</string>
-+    <string name="s3_desc_073">If Android rejects JXL in DCIM, exports go to Download/RawLens/Developed.</string>
-+    <string name="s3_title_031">Camera look</string>
-+    <string name="s3_desc_042">Copies tone, colour, JPEG and JXL settings from Photo settings. Changes made here are remembered for the queue and leave the camera unchanged.</string>
-+    <string name="s3_title_061">Exposure</string>
-+    <string name="s3_desc_011">Added to every queued photo on top of the look below.</string>
-+    <string name="s3_dlg_title_047">DNG imports</string>
-+    <string name="s3_dlg_msg_075">Import Bayer or linear RGB DNGs, including compressed files. Each photo uses its own white balance and camera profile. Unsupported files are reported individually.\\n\\nExports save to DCIM/RawLens/Developed. The queue stays saved when you leave; processing continues in the background.\\n\\nLimits: 200 queued photos, 50 MP and 512 MB per DNG.</string>
-+    <string name="s3_dlg_title_111">RAW DNG calibration</string>
-+    <string name="s3_dlg_title_133">S-Log3 LUT selection</string>
-+    <string name="s3_dlg_title_127">Remove imported LUT</string>
-+    <string name="s3_title_103">Photo output</string>
-+    <string name="s3_desc_102">Photo LUT and capture processing options.</string>
-+    <string name="s3_desc_162">Use a display-referred 3D .cube with the photo output color space. JPEG and JPEG XL save the look. DNG uses it in the viewfinder.</string>
-+    <string name="s3_desc_026">Builds the picture straight from the sensor photosites, no demosaic (after rwmono). Detail: full resolution, colour checkerboard removed. Clean: 2x2 binned, half the width and height, about 1 stop cleaner. Clean is the default. Single frame and HDR+; the viewfinder previews in B&amp;W at no extra cost. DNG becomes a monochrome linear DNG.</string>
-+    <string name="s3_title_105">Portrait</string>
-+    <string name="s3_title_084">Light &amp; color</string>
-+    <string name="s3_desc_110">Protects highlights in PROGRAM/ETTR and lifts JPEG/JXL shadows and midtones. RAW exposure changes; RAW pixel development stays untouched. Off preserves the existing look.</string>
-+    <string name="s3_desc_010">AMaZE (GLES) is the default still demosaic; RCD runs the Vulkan RCD modes and imports the result back. Quad-Bayer always uses AMaZE.</string>
-+    <string name="s3_desc_069">Fused into the demosaic's final pass (no extra memory). False-color suppression: two-radius color-difference median against moire and color speckles on fine detail. Defringe: removes purple/magenta edges only at high-contrast edges.</string>
-+    <string name="s3_title_079">JPEG quality</string>
-+    <string name="s3_title_157">Tone mapper</string>
-+    <string name="s3_desc_007">ACES 2.0 perceptual tone and gamut mapping. 100 nit SDR rendering for sRGB or Display P3. Look controls are under Advanced tone &amp; color.</string>
-+    <string name="s3_desc_176">darktable sigmoid: same curve and parameters as darktable's sigmoid module. Defaults equal darktable's defaults; colorfulness 100% = off.</string>
-+    <string name="s3_desc_006">ACES 2.0 look: exposure, contrast (around 18% grey) and saturation are applied in ACEScg before the 100 nit output transform.</string>
-+    <string name="s3_desc_096">OpenDRT v1.1.0 by Jed Smith (GPL-3.0). Pick a look or tonescale preset to load its upstream values, then fine-tune every OpenDRT parameter below. SDR 100 nit, sRGB or Display P3 output.</string>
-+    <string name="s3_desc_097">OpenDRT · %1$s</string>
-+    <string name="s3_desc_154">The JXL encoder is unavailable in this build.</string>
-+    <string name="s3_desc_134">SDR is the classic still. HDR PQ keeps scene highlights above SDR white as true HDR (ST2084, 10+ bit, needs an HDR display); the AgX look stays shared.</string>
-+    <string name="s3_desc_148">Stills carry EXIF/XMP: Ultra HDR gainmaps apply to JPEG output only, and the AgX photo look below is shared.</string>
-+    <string name="s3_desc_104">Pixel type applies to 16-bit only (darktable parity): unsigned integer, or half-precision float. 32-bit is always float.</string>
-+    <string name="s3_dlg_title_090">Name for %1$s</string>
-+    <string name="s3_dlg_msg_161">Up to %1$d characters, shown on the viewfinder button. Leave empty for the automatic “%2$s”.</string>
-+    <string name="s3_dlg_pos_136">Save</string>
-+    <string name="s3_dlg_neu_022">Automatic</string>
-+    <string name="s3_dlg_title_066">Finding RAW lenses</string>
-+    <string name="s3_dlg_msg_033">Checking every Camera2 ID for RAW support (rear and front).\\nThis usually takes a few seconds…</string>
-+    <string name="s3_dlg_msg_153">Testing autofocus on %1$d route(s)…\\nPoint the camera at something with detail.</string>
-+    <string name="s3_dlg_title_086">Load %1$s?</string>
-+    <string name="s3_dlg_pos_085">Load</string>
-+    <string name="s3_dlg_title_087">Load device profile</string>
-+    <string name="s3_dlg_title_114">RAW format · ID %1$s</string>
-+    <string name="s3_dlg_title_117">RAW size · ID %1$s</string>
-+    <string name="s3_dlg_title_151">Tag photos with location?</string>
-+    <string name="s3_dlg_msg_012">Adds GPS to new photos and MP4 videos. Stays on your phone. You can change this anytime in Settings.</string>
-+    <string name="s3_dlg_pos_150">Tag location</string>
-+    <string name="s3_dlg_title_080">Keep burst files together?</string>
-+    <string name="s3_dlg_msg_028">Bursts also save gyro files used by HDR+ and MFSR merges. Pick your photo folder (DCIM) so they land next to the DNGs. Without it they go to Downloads and still import fine.</string>
-+    <string name="s3_dlg_pos_036">Choose folder</string>
-+    <string name="s3_dlg_title_145">Shutter priority</string>
-+    <string name="s3_dlg_msg_002">%1$s requires automatic exposure. Switch to the 12.5 MP readout to set shutter speed in S.</string>
-+    <string name="s3_dlg_pos_149">Switch to 12.5 MP</string>
-+    <string name="s3_dlg_neg_041">Continue to %1$s</string>
-+    <string name="s3_dlg_title_169">Vulkan GPU unavailable</string>
-+    <string name="s3_dlg_title_122">RawLens crashed last run</string>
-+    <string name="s3_dlg_msg_155">The crash log (%1$s) was captured. %2$s</string>
-+    <string name="s3_dlg_title_060">Export orientation</string>
-+    <string name="s3_dlg_title_027">Burst info</string>
-+    <string name="s3_dlg_title_052">Delete burst?</string>
-+    <string name="s3_dlg_pos_050">Delete</string>
-+    <string name="s3_dlg_title_146">Source frames</string>
-+    <string name="s3_dlg_title_004">%1$s options</string>
-+    <string name="s3_dlg_title_003">%1$s export settings</string>
-+    <string name="s3_dlg_title_101">Photo LUT</string>
-+    <string name="s3_dlg_neu_074">Import .cube</string>
-+    <string name="s3_dlg_pos_013">Adjust</string>
-+    <string name="s3_dlg_title_014">Adjust %1$s</string>
-+    <string name="s3_dlg_title_043">Could not load photo LUT</string>
-+    <string name="s3_desc_058">Experimental. Uses the full-resolution RAW mode for single photos on supported rear lenses.</string>
-+    <string name="s3_title_177">vivo</string>
-+    <string name="s3_dlg_title_178">vivo high-res access</string>
-+    <string name="s3_desc_057">Experimental. Opens the camera with vivo's own-camera permission for full-size RAW. Used only by the H and F lenses, or by a Custom RAW reader of about 50 MP or more.</string>
-+    <string name="s3_title_126">Redmi Note 15 Pro 5G</string>
-+    <string name="s3_dlg_title_083">Lenses shown in switcher</string>
-+    <string name="s3_desc_034">Choose 12.5 MP, 50 MP, 200→50 MP, 2× / 4× sensor RAW or DCG14 in the lens switcher. Root must be active and granted to RawLens. Sensor setup is automatic; camera settings are restored when the session closes.</string>
-+    <string name="s3_desc_100">Phase correction accounts for differences in pixel response during 200→50 MP RAW development.</string>
-+    <string name="s3_desc_045">DCG14: 12.5 MP DCG/DSG RAW14 output at 30 fps; automatic exposure is required. Manual ISO/shutter and flash are unavailable in this mode. 50 MP: verified RAW10. 2× / 4×: RAW14 sensor interface, delivered as 10-bit RAW; extra precision is unverified. 200→50 MP: one-shot DNG; the shutter reads the 200 MP sensor mode (about 20 s with camera restarts) and uses rawr same-colour sums + Quad Detail remosaic, saving a 50 MP Bayer CFA DNG. Preview stays at 12.5 MP; burst, HDR and ZSL are unavailable. Camera libraries are hash-checked before every root session; an OTA that changes them disables these modes safely.</string>
-+    <string name="s3_dlg_title_044">Custom RAW reader</string>
-+    <string name="s3_dlg_msg_056">Enter a photo RAW resolution for this lens. For full-size RAW (50 MP and more) the known keys for this phone are added by themselves. The camera HAL must accept the size.</string>
-+    <string name="s3_dlg_neu_159">Turn off</string>
-+    <string name="s3_dlg_title_015">Advanced Program AE</string>
-+    <string name="s3_dlg_title_107">Preview sleep during recording</string>
-+    <string name="s3_title_092">Offline burst merges</string>
-+    <string name="s3_desc_147">Staged IMG_&lt;ts&gt;_BURST.craw takes merge here later via MFSR, LK-R or HDR+, to DNG, JPEG, or both. RAW Video never lists.</string>
-+    <string name="s3_desc_170">When on, the shutter dumps the whole ZSL ring to one IMG_&lt;ts&gt;_BURST.craw instead of merging immediately.</string>
-+    <string name="s3_title_175">Zero shutter lag</string>
-+    <string name="s3_desc_081">Keeps full-resolution RAW frames in camera memory. Unsupported devices fall back to normal RAW.</string>
-+    <string name="s3_desc_158">Top-up adds fresh frames when the zero shutter lag buffer has too few.</string>
-+    <string name="s3_desc_174">ZSL uses frames from this long before the shutter press, to make up for your reaction time. Each 100 ms keeps about 3 more RAW frames in memory. Saved _BURST.craw takes still hold the whole buffer.</string>
-+    <string name="s3_title_030">Camera diagnostics</string>
-+    <string name="s3_desc_037">Choose one overlay at a time. Enabling an overlay turns the other one off.</string>
-+    <string name="s3_title_018">App log</string>
-+    <string name="s3_title_112">RAW denoise</string>
-+    <string name="s3_desc_039">Cleans noise from the RAW before demosaicing in JPEG and JXL photos. Strength is automatic, from the noise measured in each photo. Merged photos and DNGs are not changed.</string>
-+    <string name="s3_title_032">Capture sharpening</string>
-+    <string name="s3_desc_132">Restores detail softened by the lens or demosaicing in developed photos.</string>
-+    <string name="s3_title_089">Manual exposure</string>
-+    <string name="s3_desc_063">Extends manual shutter times up to 30 seconds for this lens in Photo mode. Uses Camera2 without root. Exposure times above the advertised range depend on the phone; preview uses a shorter exposure while the saved still uses the selected shutter. Photo mode only; DCG/DSG keeps automatic exposure.</string>
-+    <string name="s3_title_109">Program AE</string>
-+    <string name="s3_desc_062">Exposure targets as a percentage of linear RAW brightness. Lower values keep the scene darker; higher values increase sensor exposure. Bias applies on top. The curve blends smoothly between these four scene levels.</string>
-+    <string name="s3_desc_025">Brackets uses ±2 EV by default and ±4 EV with Wide bracket enabled. It captures 3 frames and saves every frame as its own DNG (IMG_&lt;time&gt;_F00/F01/F02). No merge.</string>
-+    <string name="s3_desc_172">With the Brackets toggle on, the shutter saves up to 8 DNGs (as many as the RAW queue holds, 6 on most phones: 3 × 0, 2 × −2, 1 × +1.5 EV; F00 = 0 EV reference, long frame last, max 1/8 s) for testing the LK-R HDR merge. Hold still-ish; no merge yet.</string>
-+    <string name="s3_title_064">Face priority</string>
-+    <string name="s3_desc_070">HAL face detection steers AF/AE to the largest face (sand box). Tap targets override faces; manual sensor modes ignore the regions but still show boxes.</string>
-+    <string name="s3_title_067">Focus point</string>
-+    <string name="s3_desc_009">AF-C point: a tap moves the continuous-AF area to that spot and keeps tracking there (no lock, no 10 s timeout) until AE/AF reset or double-tap. Press-and-hold still locks AF-S ∞. Off = tap runs a one-shot AF-S lock. Lenses without AF regions or continuous AF fall back to AF-S.</string>
-+    <string name="s3_desc_038">Classic film SLR click. Follows Android silent/vibrate mode and system sound volume. Touch vibration follows Android's haptic feedback setting.</string>
-+    <string name="s3_desc_095">One vibration per photo or burst. 0% disables vibration. On phones without intensity control, strength adjusts pulse length.</string>
-+    <string name="s3_dlg_title_048">DNG writer backend</string>
-+    <string name="s3_dlg_title_046">DNG compression</string>
-+    <string name="s3_desc_164">Uses lossless JPEG for MFSR and LK-R Lite DNGs. Leave off for the widest RAW editor compatibility.</string>
-+    <string name="s3_desc_023">Automatic uses camera detection. RAW only also disables the ISP viewfinder. Preview + RAW requires both streams. Switch back to Automatic if the camera cannot start.</string>
-+    <string name="s3_desc_165">Uses the Xiaomi 13 Ultra workaround for eligible lenses by opening them through their logical camera. Try it if focus or exposure misbehaves on an auxiliary lens. Turn it off if lens switching or stabilization gets worse.</string>
-+    <string name="s3_desc_144">Shows the camera's own ISP preview (no noise reduction, no sharpening) instead of the RAW viewfinder, including full-resolution capture: less GPU, battery and heat while framing, but not the RAW look. Some phones cannot run a preview stream together with RAW; they stay on the RAW viewfinder.</string>
-+    <string name="s3_desc_118">RAW values before white balance, tone mapping or LOG gain. Spot follows the photo AE target; recording uses centre. Average shows the whole frame's mean EV and estimated clipped area (any RAW channel); recording measures its crop. Sparse sampling can miss tiny clipped highlights. This readout does not change exposure. Zebras mark clipping and the measured noise floor with diagonal stripes, using a learned model when available; without a reliable estimate they mark the black floor. False colour maps −10 to 0 RAW EV. Waiting means no fresh RAW data.</string>
-+    <string name="s3_desc_054">Draws thin colored contours along sharp edges during manual focus and tap-to-focus. The highlights appear only in the viewfinder.</string>
-+    <string name="s3_desc_143">Shows a 4× inset around the focus point while peaking is active.</string>
-+    <string name="s3_desc_098">Overlays, logs, and capture debug output live under the Debug tab.</string>
-+    <string name="s3_desc_138">Saves battery by closing the camera while Settings is open. Active recordings continue.</string>
-+    <string name="s3_desc_094">One JSON file with every setting: camera, JPEG, video, exposure, burst, denoise, lenses, DNG calibration, and PROGRAM profiles. Importing replaces all settings and asks for a restart.</string>
-+    <string name="s3_dlg_title_077">Import settings?</string>
-+    <string name="s3_dlg_msg_156">This replaces ALL current settings with the file contents. Export first to keep a backup.</string>
-+    <string name="s3_dlg_pos_035">Choose file</string>
-+    <string name="s3_desc_020">Auto, Program and Manual capture a fresh burst; ZSL merges buffered frames. Wronski supplement S.3 high-frequency artefact rejection for the sharp merge (live tile and offline merges). S.3 off gives 1:1 parity with the IPOL reference, which has no S.3.</string>
-+    <string name="s3_desc_166">Uses the colour-difference merge at 1× with two-band reconstruction off.</string>
-+    <string name="s3_desc_091">Off (default): output at the sensor size. On: Wronski super-resolution at 2× (a 12.5 MP sensor gives 50 MP). Same as the round MP button in the viewfinder.</string>
-+    <string name="s3_desc_121">RawLens adaptation of Lucas–Kanade Reloaded (Lecouat et al., 2021). RawLens improvements: DSLR look, motion and water rejection, local motion, shadow cleanup. Own quick tile; same shutter, ZSL and save path as MFSR.</string>
-+    <string name="s3_desc_029">Bypasses the networks, DCT and additional denoising.</string>
-+    <string name="s3_desc_123">Rebuilds blown lamps, bulbs and sky from the neighbouring unclipped colour. Off keeps the old neutral white.</string>
-+    <string name="s3_desc_005">A small learned network removes colour dots and colour zipper after the merge; brightness, detail and grain stay as merged. Default on for phones with an NPU (MediaTek APU, Qualcomm Hexagon), where it is nearly free; elsewhere it runs on the GPU and adds time.</string>
-+    <string name="s3_desc_163">Uses a shorter merge for regular bursts and denoises on the NPU while Vulkan fits the next tile. Takes precedence over Network and falls back to DCT if needed.</string>
-+    <string name="s3_desc_040">Colour noise is always removed, following the measured noise, without colour bleeding. On: also cleans luma noise in shadows down to a fine, even grain; mid-tones and highlights are left untouched. Off: luma is not touched.</string>
-+    <string name="s3_desc_021">Auto: when the moment you press shows blown highlights, the last frames of the burst are taken 2 EV darker (and one 1.5 EV brighter when the shadows need it) and merged with the ZSL frames: highlights keep detail, the JPEG / Ultra HDR is tone-mapped. On: always. Off: a normal burst. Same frame count, same merge time.</string>
-+    <string name="s3_desc_093">On (default): the burst is taken around the shutter press (half before, half after, up to 0.3 s after) and the sharpest of the three middle frames is the reference, so moving subjects keep more frames. Off: frames before the press only, reference = sharpest of the newest three.</string>
-+    <string name="s3_desc_071">HDR+ takes a burst of RAW frames on one shutter press and merges them into a single photo. Combining the aligned frames lowers noise, so shadows are cleaner and more of the scene's dynamic range is usable than in one frame.\\n\\nStrength (%1$d–%2$d) sets how hard the frames are merged: higher is cleaner on still scenes but can ghost on motion. Auto strength picks it from the measured noise and motion and ignores the slider.\\n\\nAuto, Program and Manual capture a fresh burst; ZSL merges the frames already buffered.</string>
-+    <string name="s3_desc_099">Paper / reference tuning of MFSR. Defaults are the tuned values in code; values marked × multiply the automatic per-burst (light level) value. Changes apply to the next MFSR merge.</string>
-+    <string name="s3_desc_049">Defaults are the tuned values in code. Changes apply to the next LK-R merge; a value set back to its default follows future code updates again.</string>
-+    <string name="s3_desc_082">LK-R library unavailable on this build.</string>
-+    <string name="s3_dlg_title_130">Replace lens profiles?</string>
-+    <string name="s3_dlg_msg_128">Replace all current lens profiles, vendor keys and saved presets, DNG calibration overrides, PROGRAM exposure profiles, virtual lenses, RAW size/format choices and saved lens selection with this ZIP? Camera IDs must match this device. The app will reload to apply the imported profiles.</string>
-+    <string name="s3_dlg_pos_129">Replace and reload</string>
-+    <string name="s3_dlg_title_142">Settings imported</string>
-+    <string name="s3_dlg_msg_001">%1$d values restored. Restart to apply them?</string>
-+    <string name="s3_dlg_pos_131">Restart</string>
-+    <string name="s3_title_125">Recording monitor</string>
-+    <string name="s3_desc_108">Preview sleep pauses monitoring and assist analysis during a take. Recording and audio continue. Tap the black preview to wake; the Preview button sleeps immediately. A/B focus: tap an empty mark to save, hold to replace, tap a saved mark to pull.</string>
-+    <string name="s3_title_055">Encoded video</string>
-+    <string name="s3_desc_072">HEVC 10-bit MP4 instead of RAW .craw: BT.709, ACES fitted BT.709, S-Log3, or HLG in this tab or the Profile quick tile. Selectable recording crop, live RAW viewfinder; sound follows the Sound toggle.</string>
-+    <string name="s3_desc_088">MHC is the default video demosaic. The former video RCD backend has been removed; saved RCD choices use MHC. Super pixel bins each 2x2 Bayer quad into one pixel: faster processing with half the detail.</string>
-+    <string name="s3_desc_053">Digital gain folded into the grade (×1.0 = neutral): brightens the encoded image without touching sensor exposure. Applies live, including mid-take.</string>
-+    <string name="s3_desc_135">Saturation scales all color about luma (1.00 = neutral). Vibrance boosts muted colors more than already-saturated ones (0.00 = neutral). Different phones calibrate color differently; tune per device. Applies live, including mid-take.</string>
-+    <string name="s3_desc_008">ACES fitted is a baked filmic approximation in Rec.709 gamma 2.4, not ACES scene data. S-Log3 uses S-Gamut3.Cine primaries; interpret data levels as Video/limited.</string>
-+    <string name="s3_desc_171">With baking off, the take monitor shows the selected assist/LUT and the MP4 stays S-Gamut3.Cine/S-Log3. With baking on, select an imported S-Gamut3.Cine/S-Log3-to-Rec.709 cube; its look is saved in a _LUT709 MP4 and the monitor shows that output. Other profiles ignore this option. The built-in assist is monitor-only. Extract ZIP packs before importing. No Sony LUTs are bundled.</string>
-+    <string name="s3_title_019">Audio</string>
-+    <string name="s3_desc_141">Sets the per-lens RAW AE frame-rate range shared with Vendor keys and restarts the camera immediately. Fixed ranges such as 30,30 or 60,60 are preferred when advertised. Actual cadence depends on sensor readout and exposure.</string>
-+    <string name="s3_desc_017">All modes preserve every RAW sample. CRAW Live is the default recording mode. CRAW Balanced trades more CPU for potentially smaller files. CRAW Live v1 — Legacy is retained for compatibility. Speed and size depend on the scene and device. Applies to the next take.</string>
-+    <string name="s3_desc_160">Turn off encoded video to change the RAW video crop.</string>
-+    <string name="s3_desc_119">RGB (best): each 2x2 block is demosaiced once on the phone (edge-directed), so editors never re-demosaic a binned mosaic: no magenta/green fringes, ~90 % of full-res detail. CFA (cheap): half-res Bayer remosaiced from the RGB bin (as camera ISPs rescale raw), a quarter of the samples of RGB and smaller files; any half-res mosaic still fringes a little once your editor demosaics it. Applies to the next take; N/A in Encoded Video.</string>
-+    <string name="s3_desc_152">Temporal + spatial 4x4 DCT Wiener on the GPU, applied to the Bayer data before it is written to .craw. Noise is measured from the frames themselves. The denoise is baked into the file. Off by default; applies to the next take; N/A in Encoded Video.</string>
-+    <string name="s3_desc_173">Writes &lt;take&gt;.gcsv next to each .craw so Gyroflow can stabilize it directly. Gyro is always stored inside the .craw too, so the desktop decoder can rebuild the .gcsv later. On by default; N/A in Encoded Video.</string>
-+    <string name="s3_desc_068">Freeze the preview AE/AWB/AF at REC (manual tiles always hold). Off = continuous auto during takes. SS/ISO/WB/focus/EV tiles stay live before and during takes.</string>
-+    <string name="s3_desc_106">Post-record gyro stabilization for Encoded Video: keep the original take, the stabilized copy (_STAB.mp4, written next to it), or both. The warp runs on-device right after stop; any failure keeps the original.</string>
-+    <string name="s3_desc_124">Record directly to Documents, DCIM, or a connected USB drive. One file is written in the selected folder, with no export copy. With no folder selected, record directly to Downloads/RawLens. Reconnect an unavailable drive before recording.</string>
-+    <string name="s3_dlg_title_120">RawLens %1$s</string>
-+    <string name="s3_dlg_title_115">RAW preview frame rate</string>
-+    <string name="s3_dlg_title_168">Vendor keys • %1$s</string>
-+    <string name="s3_dlg_title_167">Value type</string>
-+    <string name="s3_dlg_title_139">Scope</string>
-+    <string name="s3_dlg_title_016">Advertised keys • %1$s</string>
-+    <string name="s3_dlg_title_140">Session operating mode</string>
-+    <string name="s3_dlg_title_137">Save preset</string>
-+    <string name="s3_dlg_title_059">Export keys</string>
-+    <string name="s3_dlg_title_076">Import keys</string>
-+    <string name="s3_dlg_title_024">Base lens</string>
-+    <string name="s3_dlg_title_116">RAW size</string>
-+    <string name="s3_dlg_title_113">RAW format</string>
-+    <string name="s3_dlg_title_051">Delete %1$s?</string>
-+    <string name="s3_dlg_msg_078">Its vendor keys, RAW size/format and DNG overrides are removed too.</string>
-+</resources>
 diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
 new file mode 100644
-index 0000000..906cb41
+index 0000000..7335d30
 --- /dev/null
 +++ b/app/src/main/res/values-zh-rCN/strings.xml
 @@ -0,0 +1,259 @@
@@ -2273,7 +2008,7 @@ index 0000000..906cb41
 +    <string name="s3_title_061">曝光</string>
 +    <string name="s3_desc_011">添加到队列中每张照片上，叠加在下方风格之上。</string>
 +    <string name="s3_dlg_title_047">DNG 导入</string>
-+    <string name="s3_dlg_msg_075">导入拜耳或线性 RGB 的 DNG，包括压缩文件。每张照片使用自己的白平衡和相机配置文件。不支持的文件会逐条报告。\\n\\n导出文件保存到 DCIM/RawLens/Developed。离开时队列会保留；处理在后台继续。\\n\\n限制：最多 200 张排队照片，单张 DNG 最大 5000 万像素和 512 MB。</string>
++    <string name="s3_dlg_msg_075">导入拜耳或线性 RGB 的 DNG，包括压缩文件。每张照片使用自己的白平衡和相机配置文件。不支持的文件会逐条报告。\n\n导出文件保存到 DCIM/RawLens/Developed。离开时队列会保留；处理在后台继续。\n\n限制：最多 200 张排队照片，单张 DNG 最大 5000 万像素和 512 MB。</string>
 +    <string name="s3_dlg_title_111">RAW DNG 校准</string>
 +    <string name="s3_dlg_title_133">S-Log3 LUT 选择</string>
 +    <string name="s3_dlg_title_127">移除已导入的 LUT</string>
@@ -2302,8 +2037,8 @@ index 0000000..906cb41
 +    <string name="s3_dlg_pos_136">保存</string>
 +    <string name="s3_dlg_neu_022">自动</string>
 +    <string name="s3_dlg_title_066">正在查找 RAW 镜头</string>
-+    <string name="s3_dlg_msg_033">正在检查每个 Camera2 摄像头 ID 的 RAW 支持（后置和前置）。\\n通常需要几秒钟…</string>
-+    <string name="s3_dlg_msg_153">正在测试 %1$d 条路径的自动对焦…\\n请将相机对准有细节的物体。</string>
++    <string name="s3_dlg_msg_033">正在检查每个 Camera2 摄像头 ID 的 RAW 支持（后置和前置）。\n通常需要几秒钟…</string>
++    <string name="s3_dlg_msg_153">正在测试 %1$d 条路径的自动对焦…\n请将相机对准有细节的物体。</string>
 +    <string name="s3_dlg_title_086">加载 %1$s？</string>
 +    <string name="s3_dlg_pos_085">加载</string>
 +    <string name="s3_dlg_title_087">加载设备配置文件</string>
@@ -2400,7 +2135,7 @@ index 0000000..906cb41
 +    <string name="s3_desc_040">始终根据实测噪点去除彩色噪点，不会产生颜色渗色。开启时：同时清理暗部的亮度噪点，直至细腻均匀的颗粒；中间调和高光保持不变。关闭时：不处理亮度噪点。</string>
 +    <string name="s3_desc_021">自动：当按下快门瞬间检测到高光溢出时，连拍的最后几帧会以暗 2 EV 拍摄（暗部需要时其中一帧亮 1.5 EV），并与 ZSL 帧合并：高光保留细节，JPEG / Ultra HDR 经过色调映射。开启：始终如此。关闭：普通连拍。帧数与合并耗时相同。</string>
 +    <string name="s3_desc_093">开启（默认）：连拍围绕按下快门瞬间拍摄（一半在前，一半在后，最多延后 0.3 秒），以中间三帧中最清晰的一帧为参考，因此运动主体能保留更多帧。关闭：仅拍摄按下快门之前的帧，参考帧为最新三帧中最清晰的一帧。</string>
-+    <string name="s3_desc_071">HDR+ 在按下一次快门时拍摄一组 RAW 帧，并将它们合并为一张照片。对齐后的帧合并可降低噪点，使暗部更干净，相比单帧可利用更多场景动态范围。\\n\\n强度（%1$d–%2$d）决定帧合并的力度：数值越高，静态场景越干净，但运动物体可能产生重影。自动强度会根据实测噪点和运动选择，忽略滑块。\\n\\n自动、程序和手动模式会重新拍摄一组连拍；ZSL 合并已缓冲的帧。</string>
++    <string name="s3_desc_071">HDR+ 在按下一次快门时拍摄一组 RAW 帧，并将它们合并为一张照片。对齐后的帧合并可降低噪点，使暗部更干净，相比单帧可利用更多场景动态范围。\n\n强度（%1$d–%2$d）决定帧合并的力度：数值越高，静态场景越干净，但运动物体可能产生重影。自动强度会根据实测噪点和运动选择，忽略滑块。\n\n自动、程序和手动模式会重新拍摄一组连拍；ZSL 合并已缓冲的帧。</string>
 +    <string name="s3_desc_099">MFSR 的论文/参考调校。默认值为代码中的调校值；标有 × 的值会乘以每组连拍（光照水平）的自动值。更改对下一次 MFSR 合并生效。</string>
 +    <string name="s3_desc_049">默认值为代码中的调校值。更改对下一次 LK-R 合并生效；恢复为默认的值会再次跟随后续代码更新。</string>
 +    <string name="s3_desc_082">此版本不提供 LK-R 库。</string>
@@ -2444,4 +2179,269 @@ index 0000000..906cb41
 +    <string name="s3_dlg_title_113">RAW 格式</string>
 +    <string name="s3_dlg_title_051">删除 %1$s？</string>
 +    <string name="s3_dlg_msg_078">其厂商键、RAW 尺寸/格式和 DNG 覆盖设置也会一并移除。</string>
++</resources>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+new file mode 100644
+index 0000000..bb1972a
+--- /dev/null
++++ b/app/src/main/res/values/strings.xml
+@@ -0,0 +1,259 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-FileCopyrightText: 2026 RawLens contributors -->
++<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
++<!-- Default (English) strings. zh-CN translations live in values-zh-rCN/strings.xml. -->
++<resources>
++    <!-- Settings home / category list -->
++    <string name="settings_title">Settings</string>
++    <string name="settings_category_general">General</string>
++    <string name="settings_category_general_summary">RAW capture, viewfinder, location, backup &amp; restore</string>
++
++    <!-- Settings > General: Shutter -->
++    <string name="settings_general_shutter">Shutter</string>
++    <string name="settings_general_shutter_sound">Shutter sound</string>
++    <string name="settings_general_vibration_strength">Vibration strength: %1$d%%</string>
++    <string name="settings_general_photo_vibration">Photo vibration</string>
++    <string name="settings_general_photo_vibration_strength">Photo vibration strength</string>
++
++    <!-- Settings > General: RAW capture -->
++    <string name="settings_general_raw_capture">RAW capture</string>
++
++    <!-- Settings > General: Viewfinder -->
++    <string name="settings_general_viewfinder">Viewfinder</string>
++
++    <!-- Settings > General: Focus assist -->
++    <string name="settings_general_focus_assist">Focus assist</string>
++    <string name="settings_general_focus_peaking">Focus peaking</string>
++    <string name="settings_general_focus_magnifier">Focus magnifier</string>
++    <string name="settings_general_peaking_color">Peaking color</string>
++    <string name="settings_general_peaking_color_value">Peaking color: %1$s</string>
++
++    <!-- Settings > General: Location -->
++    <string name="settings_general_location">Location</string>
++    <string name="settings_general_save_gps_location">Save GPS location (photos + MP4 video)</string>
++
++    <!-- Settings > General: Battery -->
++    <string name="settings_general_battery">Battery</string>
++    <string name="settings_general_pause_camera">Pause camera while in Settings</string>
++
++    <!-- Settings > General: Backup &amp; restore (collapsed sub-page label) -->
++    <string name="settings_general_backup_restore">Backup &amp; restore</string>
++    <string name="welcome_camera_off">Camera access is off for RawLens. Turn it on in Settings → Permissions.</string>
++    <string name="welcome_camera_needed">RawLens needs the camera to shoot. Nothing leaves your phone.</string>
++    <string name="welcome_open_settings">Open settings</string>
++    <string name="welcome_allow_camera">Allow camera</string>
++    <string name="welcome_android11_required">RawLens needs Android 11 or newer.</string>
++    <string name="about_app_information">App information</string>
++    <string name="about_version_unknown">unknown</string>
++    <string name="about_licenses">Licenses</string>
++    <string name="about_open_source_notices">Open-source notices</string>
++    <string name="about_third_party_credits">Third-party credits and license terms</string>
++    <string name="about_open_source_licences">Open-source licences</string>
++    <string name="about_close">Close</string>
++    <string name="about_gpl_v3">GNU General Public License v3</string>
++    <string name="about_updates">Updates</string>
++    <string name="about_check_for_updates">Check for updates</string>
++    <string name="about_check_on_startup">Check for updates on startup</string>
++    <string name="about_update_desc">Compares the installed version against the latest GitHub release (matthew777777/RawLens), at most once a day. Download fetches the release APK in the app and opens the system installer; nothing is uploaded.</string>
++    <string name="consent_check_on_startup">Check for updates on startup</string>
++    <string name="consent_description">RawLens compares the installed version against the latest GitHub release (matthew777777/RawLens), at most once a day. Only the public release info is fetched; nothing is uploaded.\n\nOff means fully offline: the app never contacts the network on its own. You can change this anytime under Settings → About.</string>
++    <string name="consent_keep_up_to_date">Keep RawLens up to date?</string>
++    <string name="consent_confirm">Confirm</string>
++    <string name="update_checking">CHECKING FOR UPDATES…</string>
++    <string name="update_up_to_date">RAWLENS IS UP TO DATE</string>
++    <string name="update_check_failed">UPDATE CHECK FAILED • %1$s</string>
++    <string name="update_release_notes_fallback">See the release page for details.</string>
++    <string name="update_available_title">Update available</string>
++    <string name="update_install">Install</string>
++    <string name="update_download">Download</string>
++    <string name="update_later">Later</string>
++    <string name="update_skip_version">Skip this version</string>
++    <string name="update_download_failed">UPDATE DOWNLOAD FAILED</string>
++    <string name="update_starting_download">Starting download…</string>
++    <string name="update_downloading_title">Downloading RawLens %1$s</string>
++    <string name="update_cancel">Cancel</string>
++    <string name="update_download_cancelled">UPDATE DOWNLOAD CANCELLED</string>
++    <string name="update_installing">INSTALLING UPDATE…</string>
++    <string name="update_cannot_open_install">CANNOT OPEN INSTALL SETTINGS</string>
++    <string name="update_install_failed">UPDATE INSTALL FAILED • %1$s</string>
++    <string name="update_link_unavailable">UPDATE LINK UNAVAILABLE</string>
++    <string name="update_no_browser">NO BROWSER TO OPEN UPDATE</string>
++    <string name="s3_title_065">File format</string>
++    <string name="s3_desc_073">If Android rejects JXL in DCIM, exports go to Download/RawLens/Developed.</string>
++    <string name="s3_title_031">Camera look</string>
++    <string name="s3_desc_042">Copies tone, colour, JPEG and JXL settings from Photo settings. Changes made here are remembered for the queue and leave the camera unchanged.</string>
++    <string name="s3_title_061">Exposure</string>
++    <string name="s3_desc_011">Added to every queued photo on top of the look below.</string>
++    <string name="s3_dlg_title_047">DNG imports</string>
++    <string name="s3_dlg_msg_075">Import Bayer or linear RGB DNGs, including compressed files. Each photo uses its own white balance and camera profile. Unsupported files are reported individually.\n\nExports save to DCIM/RawLens/Developed. The queue stays saved when you leave; processing continues in the background.\n\nLimits: 200 queued photos, 50 MP and 512 MB per DNG.</string>
++    <string name="s3_dlg_title_111">RAW DNG calibration</string>
++    <string name="s3_dlg_title_133">S-Log3 LUT selection</string>
++    <string name="s3_dlg_title_127">Remove imported LUT</string>
++    <string name="s3_title_103">Photo output</string>
++    <string name="s3_desc_102">Photo LUT and capture processing options.</string>
++    <string name="s3_desc_162">Use a display-referred 3D .cube with the photo output color space. JPEG and JPEG XL save the look. DNG uses it in the viewfinder.</string>
++    <string name="s3_desc_026">Builds the picture straight from the sensor photosites, no demosaic (after rwmono). Detail: full resolution, colour checkerboard removed. Clean: 2x2 binned, half the width and height, about 1 stop cleaner. Clean is the default. Single frame and HDR+; the viewfinder previews in B&amp;W at no extra cost. DNG becomes a monochrome linear DNG.</string>
++    <string name="s3_title_105">Portrait</string>
++    <string name="s3_title_084">Light &amp; color</string>
++    <string name="s3_desc_110">Protects highlights in PROGRAM/ETTR and lifts JPEG/JXL shadows and midtones. RAW exposure changes; RAW pixel development stays untouched. Off preserves the existing look.</string>
++    <string name="s3_desc_010">AMaZE (GLES) is the default still demosaic; RCD runs the Vulkan RCD modes and imports the result back. Quad-Bayer always uses AMaZE.</string>
++    <string name="s3_desc_069">Fused into the demosaic's final pass (no extra memory). False-color suppression: two-radius color-difference median against moire and color speckles on fine detail. Defringe: removes purple/magenta edges only at high-contrast edges.</string>
++    <string name="s3_title_079">JPEG quality</string>
++    <string name="s3_title_157">Tone mapper</string>
++    <string name="s3_desc_007">ACES 2.0 perceptual tone and gamut mapping. 100 nit SDR rendering for sRGB or Display P3. Look controls are under Advanced tone &amp; color.</string>
++    <string name="s3_desc_176">darktable sigmoid: same curve and parameters as darktable's sigmoid module. Defaults equal darktable's defaults; colorfulness 100% = off.</string>
++    <string name="s3_desc_006">ACES 2.0 look: exposure, contrast (around 18% grey) and saturation are applied in ACEScg before the 100 nit output transform.</string>
++    <string name="s3_desc_096">OpenDRT v1.1.0 by Jed Smith (GPL-3.0). Pick a look or tonescale preset to load its upstream values, then fine-tune every OpenDRT parameter below. SDR 100 nit, sRGB or Display P3 output.</string>
++    <string name="s3_desc_097">OpenDRT · %1$s</string>
++    <string name="s3_desc_154">The JXL encoder is unavailable in this build.</string>
++    <string name="s3_desc_134">SDR is the classic still. HDR PQ keeps scene highlights above SDR white as true HDR (ST2084, 10+ bit, needs an HDR display); the AgX look stays shared.</string>
++    <string name="s3_desc_148">Stills carry EXIF/XMP: Ultra HDR gainmaps apply to JPEG output only, and the AgX photo look below is shared.</string>
++    <string name="s3_desc_104">Pixel type applies to 16-bit only (darktable parity): unsigned integer, or half-precision float. 32-bit is always float.</string>
++    <string name="s3_dlg_title_090">Name for %1$s</string>
++    <string name="s3_dlg_msg_161">Up to %1$d characters, shown on the viewfinder button. Leave empty for the automatic “%2$s”.</string>
++    <string name="s3_dlg_pos_136">Save</string>
++    <string name="s3_dlg_neu_022">Automatic</string>
++    <string name="s3_dlg_title_066">Finding RAW lenses</string>
++    <string name="s3_dlg_msg_033">Checking every Camera2 ID for RAW support (rear and front).\nThis usually takes a few seconds…</string>
++    <string name="s3_dlg_msg_153">Testing autofocus on %1$d route(s)…\nPoint the camera at something with detail.</string>
++    <string name="s3_dlg_title_086">Load %1$s?</string>
++    <string name="s3_dlg_pos_085">Load</string>
++    <string name="s3_dlg_title_087">Load device profile</string>
++    <string name="s3_dlg_title_114">RAW format · ID %1$s</string>
++    <string name="s3_dlg_title_117">RAW size · ID %1$s</string>
++    <string name="s3_dlg_title_151">Tag photos with location?</string>
++    <string name="s3_dlg_msg_012">Adds GPS to new photos and MP4 videos. Stays on your phone. You can change this anytime in Settings.</string>
++    <string name="s3_dlg_pos_150">Tag location</string>
++    <string name="s3_dlg_title_080">Keep burst files together?</string>
++    <string name="s3_dlg_msg_028">Bursts also save gyro files used by HDR+ and MFSR merges. Pick your photo folder (DCIM) so they land next to the DNGs. Without it they go to Downloads and still import fine.</string>
++    <string name="s3_dlg_pos_036">Choose folder</string>
++    <string name="s3_dlg_title_145">Shutter priority</string>
++    <string name="s3_dlg_msg_002">%1$s requires automatic exposure. Switch to the 12.5 MP readout to set shutter speed in S.</string>
++    <string name="s3_dlg_pos_149">Switch to 12.5 MP</string>
++    <string name="s3_dlg_neg_041">Continue to %1$s</string>
++    <string name="s3_dlg_title_169">Vulkan GPU unavailable</string>
++    <string name="s3_dlg_title_122">RawLens crashed last run</string>
++    <string name="s3_dlg_msg_155">The crash log (%1$s) was captured. %2$s</string>
++    <string name="s3_dlg_title_060">Export orientation</string>
++    <string name="s3_dlg_title_027">Burst info</string>
++    <string name="s3_dlg_title_052">Delete burst?</string>
++    <string name="s3_dlg_pos_050">Delete</string>
++    <string name="s3_dlg_title_146">Source frames</string>
++    <string name="s3_dlg_title_004">%1$s options</string>
++    <string name="s3_dlg_title_003">%1$s export settings</string>
++    <string name="s3_dlg_title_101">Photo LUT</string>
++    <string name="s3_dlg_neu_074">Import .cube</string>
++    <string name="s3_dlg_pos_013">Adjust</string>
++    <string name="s3_dlg_title_014">Adjust %1$s</string>
++    <string name="s3_dlg_title_043">Could not load photo LUT</string>
++    <string name="s3_desc_058">Experimental. Uses the full-resolution RAW mode for single photos on supported rear lenses.</string>
++    <string name="s3_title_177">vivo</string>
++    <string name="s3_dlg_title_178">vivo high-res access</string>
++    <string name="s3_desc_057">Experimental. Opens the camera with vivo's own-camera permission for full-size RAW. Used only by the H and F lenses, or by a Custom RAW reader of about 50 MP or more.</string>
++    <string name="s3_title_126">Redmi Note 15 Pro 5G</string>
++    <string name="s3_dlg_title_083">Lenses shown in switcher</string>
++    <string name="s3_desc_034">Choose 12.5 MP, 50 MP, 200→50 MP, 2× / 4× sensor RAW or DCG14 in the lens switcher. Root must be active and granted to RawLens. Sensor setup is automatic; camera settings are restored when the session closes.</string>
++    <string name="s3_desc_100">Phase correction accounts for differences in pixel response during 200→50 MP RAW development.</string>
++    <string name="s3_desc_045">DCG14: 12.5 MP DCG/DSG RAW14 output at 30 fps; automatic exposure is required. Manual ISO/shutter and flash are unavailable in this mode. 50 MP: verified RAW10. 2× / 4×: RAW14 sensor interface, delivered as 10-bit RAW; extra precision is unverified. 200→50 MP: one-shot DNG; the shutter reads the 200 MP sensor mode (about 20 s with camera restarts) and uses rawr same-colour sums + Quad Detail remosaic, saving a 50 MP Bayer CFA DNG. Preview stays at 12.5 MP; burst, HDR and ZSL are unavailable. Camera libraries are hash-checked before every root session; an OTA that changes them disables these modes safely.</string>
++    <string name="s3_dlg_title_044">Custom RAW reader</string>
++    <string name="s3_dlg_msg_056">Enter a photo RAW resolution for this lens. For full-size RAW (50 MP and more) the known keys for this phone are added by themselves. The camera HAL must accept the size.</string>
++    <string name="s3_dlg_neu_159">Turn off</string>
++    <string name="s3_dlg_title_015">Advanced Program AE</string>
++    <string name="s3_dlg_title_107">Preview sleep during recording</string>
++    <string name="s3_title_092">Offline burst merges</string>
++    <string name="s3_desc_147">Staged IMG_&lt;ts&gt;_BURST.craw takes merge here later via MFSR, LK-R or HDR+, to DNG, JPEG, or both. RAW Video never lists.</string>
++    <string name="s3_desc_170">When on, the shutter dumps the whole ZSL ring to one IMG_&lt;ts&gt;_BURST.craw instead of merging immediately.</string>
++    <string name="s3_title_175">Zero shutter lag</string>
++    <string name="s3_desc_081">Keeps full-resolution RAW frames in camera memory. Unsupported devices fall back to normal RAW.</string>
++    <string name="s3_desc_158">Top-up adds fresh frames when the zero shutter lag buffer has too few.</string>
++    <string name="s3_desc_174">ZSL uses frames from this long before the shutter press, to make up for your reaction time. Each 100 ms keeps about 3 more RAW frames in memory. Saved _BURST.craw takes still hold the whole buffer.</string>
++    <string name="s3_title_030">Camera diagnostics</string>
++    <string name="s3_desc_037">Choose one overlay at a time. Enabling an overlay turns the other one off.</string>
++    <string name="s3_title_018">App log</string>
++    <string name="s3_title_112">RAW denoise</string>
++    <string name="s3_desc_039">Cleans noise from the RAW before demosaicing in JPEG and JXL photos. Strength is automatic, from the noise measured in each photo. Merged photos and DNGs are not changed.</string>
++    <string name="s3_title_032">Capture sharpening</string>
++    <string name="s3_desc_132">Restores detail softened by the lens or demosaicing in developed photos.</string>
++    <string name="s3_title_089">Manual exposure</string>
++    <string name="s3_desc_063">Extends manual shutter times up to 30 seconds for this lens in Photo mode. Uses Camera2 without root. Exposure times above the advertised range depend on the phone; preview uses a shorter exposure while the saved still uses the selected shutter. Photo mode only; DCG/DSG keeps automatic exposure.</string>
++    <string name="s3_title_109">Program AE</string>
++    <string name="s3_desc_062">Exposure targets as a percentage of linear RAW brightness. Lower values keep the scene darker; higher values increase sensor exposure. Bias applies on top. The curve blends smoothly between these four scene levels.</string>
++    <string name="s3_desc_025">Brackets uses ±2 EV by default and ±4 EV with Wide bracket enabled. It captures 3 frames and saves every frame as its own DNG (IMG_&lt;time&gt;_F00/F01/F02). No merge.</string>
++    <string name="s3_desc_172">With the Brackets toggle on, the shutter saves up to 8 DNGs (as many as the RAW queue holds, 6 on most phones: 3 × 0, 2 × −2, 1 × +1.5 EV; F00 = 0 EV reference, long frame last, max 1/8 s) for testing the LK-R HDR merge. Hold still-ish; no merge yet.</string>
++    <string name="s3_title_064">Face priority</string>
++    <string name="s3_desc_070">HAL face detection steers AF/AE to the largest face (sand box). Tap targets override faces; manual sensor modes ignore the regions but still show boxes.</string>
++    <string name="s3_title_067">Focus point</string>
++    <string name="s3_desc_009">AF-C point: a tap moves the continuous-AF area to that spot and keeps tracking there (no lock, no 10 s timeout) until AE/AF reset or double-tap. Press-and-hold still locks AF-S ∞. Off = tap runs a one-shot AF-S lock. Lenses without AF regions or continuous AF fall back to AF-S.</string>
++    <string name="s3_desc_038">Classic film SLR click. Follows Android silent/vibrate mode and system sound volume. Touch vibration follows Android's haptic feedback setting.</string>
++    <string name="s3_desc_095">One vibration per photo or burst. 0% disables vibration. On phones without intensity control, strength adjusts pulse length.</string>
++    <string name="s3_dlg_title_048">DNG writer backend</string>
++    <string name="s3_dlg_title_046">DNG compression</string>
++    <string name="s3_desc_164">Uses lossless JPEG for MFSR and LK-R Lite DNGs. Leave off for the widest RAW editor compatibility.</string>
++    <string name="s3_desc_023">Automatic uses camera detection. RAW only also disables the ISP viewfinder. Preview + RAW requires both streams. Switch back to Automatic if the camera cannot start.</string>
++    <string name="s3_desc_165">Uses the Xiaomi 13 Ultra workaround for eligible lenses by opening them through their logical camera. Try it if focus or exposure misbehaves on an auxiliary lens. Turn it off if lens switching or stabilization gets worse.</string>
++    <string name="s3_desc_144">Shows the camera's own ISP preview (no noise reduction, no sharpening) instead of the RAW viewfinder, including full-resolution capture: less GPU, battery and heat while framing, but not the RAW look. Some phones cannot run a preview stream together with RAW; they stay on the RAW viewfinder.</string>
++    <string name="s3_desc_118">RAW values before white balance, tone mapping or LOG gain. Spot follows the photo AE target; recording uses centre. Average shows the whole frame's mean EV and estimated clipped area (any RAW channel); recording measures its crop. Sparse sampling can miss tiny clipped highlights. This readout does not change exposure. Zebras mark clipping and the measured noise floor with diagonal stripes, using a learned model when available; without a reliable estimate they mark the black floor. False colour maps −10 to 0 RAW EV. Waiting means no fresh RAW data.</string>
++    <string name="s3_desc_054">Draws thin colored contours along sharp edges during manual focus and tap-to-focus. The highlights appear only in the viewfinder.</string>
++    <string name="s3_desc_143">Shows a 4× inset around the focus point while peaking is active.</string>
++    <string name="s3_desc_098">Overlays, logs, and capture debug output live under the Debug tab.</string>
++    <string name="s3_desc_138">Saves battery by closing the camera while Settings is open. Active recordings continue.</string>
++    <string name="s3_desc_094">One JSON file with every setting: camera, JPEG, video, exposure, burst, denoise, lenses, DNG calibration, and PROGRAM profiles. Importing replaces all settings and asks for a restart.</string>
++    <string name="s3_dlg_title_077">Import settings?</string>
++    <string name="s3_dlg_msg_156">This replaces ALL current settings with the file contents. Export first to keep a backup.</string>
++    <string name="s3_dlg_pos_035">Choose file</string>
++    <string name="s3_desc_020">Auto, Program and Manual capture a fresh burst; ZSL merges buffered frames. Wronski supplement S.3 high-frequency artefact rejection for the sharp merge (live tile and offline merges). S.3 off gives 1:1 parity with the IPOL reference, which has no S.3.</string>
++    <string name="s3_desc_166">Uses the colour-difference merge at 1× with two-band reconstruction off.</string>
++    <string name="s3_desc_091">Off (default): output at the sensor size. On: Wronski super-resolution at 2× (a 12.5 MP sensor gives 50 MP). Same as the round MP button in the viewfinder.</string>
++    <string name="s3_desc_121">RawLens adaptation of Lucas–Kanade Reloaded (Lecouat et al., 2021). RawLens improvements: DSLR look, motion and water rejection, local motion, shadow cleanup. Own quick tile; same shutter, ZSL and save path as MFSR.</string>
++    <string name="s3_desc_029">Bypasses the networks, DCT and additional denoising.</string>
++    <string name="s3_desc_123">Rebuilds blown lamps, bulbs and sky from the neighbouring unclipped colour. Off keeps the old neutral white.</string>
++    <string name="s3_desc_005">A small learned network removes colour dots and colour zipper after the merge; brightness, detail and grain stay as merged. Default on for phones with an NPU (MediaTek APU, Qualcomm Hexagon), where it is nearly free; elsewhere it runs on the GPU and adds time.</string>
++    <string name="s3_desc_163">Uses a shorter merge for regular bursts and denoises on the NPU while Vulkan fits the next tile. Takes precedence over Network and falls back to DCT if needed.</string>
++    <string name="s3_desc_040">Colour noise is always removed, following the measured noise, without colour bleeding. On: also cleans luma noise in shadows down to a fine, even grain; mid-tones and highlights are left untouched. Off: luma is not touched.</string>
++    <string name="s3_desc_021">Auto: when the moment you press shows blown highlights, the last frames of the burst are taken 2 EV darker (and one 1.5 EV brighter when the shadows need it) and merged with the ZSL frames: highlights keep detail, the JPEG / Ultra HDR is tone-mapped. On: always. Off: a normal burst. Same frame count, same merge time.</string>
++    <string name="s3_desc_093">On (default): the burst is taken around the shutter press (half before, half after, up to 0.3 s after) and the sharpest of the three middle frames is the reference, so moving subjects keep more frames. Off: frames before the press only, reference = sharpest of the newest three.</string>
++    <string name="s3_desc_071">HDR+ takes a burst of RAW frames on one shutter press and merges them into a single photo. Combining the aligned frames lowers noise, so shadows are cleaner and more of the scene's dynamic range is usable than in one frame.\n\nStrength (%1$d–%2$d) sets how hard the frames are merged: higher is cleaner on still scenes but can ghost on motion. Auto strength picks it from the measured noise and motion and ignores the slider.\n\nAuto, Program and Manual capture a fresh burst; ZSL merges the frames already buffered.</string>
++    <string name="s3_desc_099">Paper / reference tuning of MFSR. Defaults are the tuned values in code; values marked × multiply the automatic per-burst (light level) value. Changes apply to the next MFSR merge.</string>
++    <string name="s3_desc_049">Defaults are the tuned values in code. Changes apply to the next LK-R merge; a value set back to its default follows future code updates again.</string>
++    <string name="s3_desc_082">LK-R library unavailable on this build.</string>
++    <string name="s3_dlg_title_130">Replace lens profiles?</string>
++    <string name="s3_dlg_msg_128">Replace all current lens profiles, vendor keys and saved presets, DNG calibration overrides, PROGRAM exposure profiles, virtual lenses, RAW size/format choices and saved lens selection with this ZIP? Camera IDs must match this device. The app will reload to apply the imported profiles.</string>
++    <string name="s3_dlg_pos_129">Replace and reload</string>
++    <string name="s3_dlg_title_142">Settings imported</string>
++    <string name="s3_dlg_msg_001">%1$d values restored. Restart to apply them?</string>
++    <string name="s3_dlg_pos_131">Restart</string>
++    <string name="s3_title_125">Recording monitor</string>
++    <string name="s3_desc_108">Preview sleep pauses monitoring and assist analysis during a take. Recording and audio continue. Tap the black preview to wake; the Preview button sleeps immediately. A/B focus: tap an empty mark to save, hold to replace, tap a saved mark to pull.</string>
++    <string name="s3_title_055">Encoded video</string>
++    <string name="s3_desc_072">HEVC 10-bit MP4 instead of RAW .craw: BT.709, ACES fitted BT.709, S-Log3, or HLG in this tab or the Profile quick tile. Selectable recording crop, live RAW viewfinder; sound follows the Sound toggle.</string>
++    <string name="s3_desc_088">MHC is the default video demosaic. The former video RCD backend has been removed; saved RCD choices use MHC. Super pixel bins each 2x2 Bayer quad into one pixel: faster processing with half the detail.</string>
++    <string name="s3_desc_053">Digital gain folded into the grade (×1.0 = neutral): brightens the encoded image without touching sensor exposure. Applies live, including mid-take.</string>
++    <string name="s3_desc_135">Saturation scales all color about luma (1.00 = neutral). Vibrance boosts muted colors more than already-saturated ones (0.00 = neutral). Different phones calibrate color differently; tune per device. Applies live, including mid-take.</string>
++    <string name="s3_desc_008">ACES fitted is a baked filmic approximation in Rec.709 gamma 2.4, not ACES scene data. S-Log3 uses S-Gamut3.Cine primaries; interpret data levels as Video/limited.</string>
++    <string name="s3_desc_171">With baking off, the take monitor shows the selected assist/LUT and the MP4 stays S-Gamut3.Cine/S-Log3. With baking on, select an imported S-Gamut3.Cine/S-Log3-to-Rec.709 cube; its look is saved in a _LUT709 MP4 and the monitor shows that output. Other profiles ignore this option. The built-in assist is monitor-only. Extract ZIP packs before importing. No Sony LUTs are bundled.</string>
++    <string name="s3_title_019">Audio</string>
++    <string name="s3_desc_141">Sets the per-lens RAW AE frame-rate range shared with Vendor keys and restarts the camera immediately. Fixed ranges such as 30,30 or 60,60 are preferred when advertised. Actual cadence depends on sensor readout and exposure.</string>
++    <string name="s3_desc_017">All modes preserve every RAW sample. CRAW Live is the default recording mode. CRAW Balanced trades more CPU for potentially smaller files. CRAW Live v1 — Legacy is retained for compatibility. Speed and size depend on the scene and device. Applies to the next take.</string>
++    <string name="s3_desc_160">Turn off encoded video to change the RAW video crop.</string>
++    <string name="s3_desc_119">RGB (best): each 2x2 block is demosaiced once on the phone (edge-directed), so editors never re-demosaic a binned mosaic: no magenta/green fringes, ~90 % of full-res detail. CFA (cheap): half-res Bayer remosaiced from the RGB bin (as camera ISPs rescale raw), a quarter of the samples of RGB and smaller files; any half-res mosaic still fringes a little once your editor demosaics it. Applies to the next take; N/A in Encoded Video.</string>
++    <string name="s3_desc_152">Temporal + spatial 4x4 DCT Wiener on the GPU, applied to the Bayer data before it is written to .craw. Noise is measured from the frames themselves. The denoise is baked into the file. Off by default; applies to the next take; N/A in Encoded Video.</string>
++    <string name="s3_desc_173">Writes &lt;take&gt;.gcsv next to each .craw so Gyroflow can stabilize it directly. Gyro is always stored inside the .craw too, so the desktop decoder can rebuild the .gcsv later. On by default; N/A in Encoded Video.</string>
++    <string name="s3_desc_068">Freeze the preview AE/AWB/AF at REC (manual tiles always hold). Off = continuous auto during takes. SS/ISO/WB/focus/EV tiles stay live before and during takes.</string>
++    <string name="s3_desc_106">Post-record gyro stabilization for Encoded Video: keep the original take, the stabilized copy (_STAB.mp4, written next to it), or both. The warp runs on-device right after stop; any failure keeps the original.</string>
++    <string name="s3_desc_124">Record directly to Documents, DCIM, or a connected USB drive. One file is written in the selected folder, with no export copy. With no folder selected, record directly to Downloads/RawLens. Reconnect an unavailable drive before recording.</string>
++    <string name="s3_dlg_title_120">RawLens %1$s</string>
++    <string name="s3_dlg_title_115">RAW preview frame rate</string>
++    <string name="s3_dlg_title_168">Vendor keys • %1$s</string>
++    <string name="s3_dlg_title_167">Value type</string>
++    <string name="s3_dlg_title_139">Scope</string>
++    <string name="s3_dlg_title_016">Advertised keys • %1$s</string>
++    <string name="s3_dlg_title_140">Session operating mode</string>
++    <string name="s3_dlg_title_137">Save preset</string>
++    <string name="s3_dlg_title_059">Export keys</string>
++    <string name="s3_dlg_title_076">Import keys</string>
++    <string name="s3_dlg_title_024">Base lens</string>
++    <string name="s3_dlg_title_116">RAW size</string>
++    <string name="s3_dlg_title_113">RAW format</string>
++    <string name="s3_dlg_title_051">Delete %1$s?</string>
++    <string name="s3_dlg_msg_078">Its vendor keys, RAW size/format and DNG overrides are removed too.</string>
 +</resources>
