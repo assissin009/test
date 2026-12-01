@@ -28,14 +28,29 @@ jobs:
           distribution: temurin
           java-version: '27'
 
-      - name: 安装 Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: 补齐 SDK / NDK / CMake
+      - name: 配置 Android SDK 并安装组件（自动接受许可）
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
-          echo "sdk.dir=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" > src/local.properties
+          # GitHub runner 预装 SDK，直接用它，不再调用 setup-android action
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=$ANDROID_HOME
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          SDKMGR="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+
+          # 预先写入许可文件，彻底避免交互式 "Accept license? (y/N)" 卡住
+          mkdir -p "$ANDROID_HOME/licenses"
+          printf '\n8933bad161af4178b1185d1a37fbf41ea5269c55\n24333f8a63b6825ea9c5514f83c2829b004d1fee\nd56f5187479451eabf01fb78af6dfcb131a6481e\n' > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf '\n84831b9409646a918e30573bab4c9c91346d8abd\n' > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+          printf '\n601085b94cd77f0b54ff86406957099ebe798c41\n' > "$ANDROID_HOME/licenses/android-googletv-license"
+          printf '\n33b6a2b1d907b80359af17de2c7daea9ec7fb8f\n' > "$ANDROID_HOME/licenses/google-gdk-license"
+          printf '\nd975f751698a77b662f1254ddbeed3901e976f5a\n' > "$ANDROID_HOME/licenses/intel-android-extra-license"
+
+          # 兜底：对任何剩余提示自动回答 yes
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+
+          # 安装构建所需组件
+          "$SDKMGR" "platforms;android-37" "build-tools;37.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
+
+          echo "sdk.dir=$ANDROID_HOME" > src/local.properties
 
       - name: 编译 github Debug APK
         working-directory: src
