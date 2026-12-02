@@ -14,6 +14,9 @@ jobs:
         run: |
           git clone https://github.com/matthew777777/RawLens.git src
           cd src
+          # FIX: 上游已 force push，基线 commit 不再位于任何分支历史中，
+          # 普通 clone 拿不到该对象；必须显式按 SHA 抓取后再 checkout。
+          git fetch --depth 1 origin 21a3c86ff729dd609203413358b8a568a10a94eb
           git checkout 21a3c86ff729dd609203413358b8a568a10a94eb
           git submodule update --init --recursive
           git apply --verbose ../patch-repo/RawLens_full_zh.patch
