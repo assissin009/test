@@ -2182,7 +2182,7 @@ index 0000000..7335d30
 +</resources>
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
 new file mode 100644
-index 0000000..bb1972a
+index 0000000..aeb0c87
 --- /dev/null
 +++ b/app/src/main/res/values/strings.xml
 @@ -0,0 +1,259 @@
@@ -2285,11 +2285,11 @@ index 0000000..bb1972a
 +    <string name="s3_title_084">Light &amp; color</string>
 +    <string name="s3_desc_110">Protects highlights in PROGRAM/ETTR and lifts JPEG/JXL shadows and midtones. RAW exposure changes; RAW pixel development stays untouched. Off preserves the existing look.</string>
 +    <string name="s3_desc_010">AMaZE (GLES) is the default still demosaic; RCD runs the Vulkan RCD modes and imports the result back. Quad-Bayer always uses AMaZE.</string>
-+    <string name="s3_desc_069">Fused into the demosaic's final pass (no extra memory). False-color suppression: two-radius color-difference median against moire and color speckles on fine detail. Defringe: removes purple/magenta edges only at high-contrast edges.</string>
++    <string name="s3_desc_069">Fused into the demosaic\'s final pass (no extra memory). False-color suppression: two-radius color-difference median against moire and color speckles on fine detail. Defringe: removes purple/magenta edges only at high-contrast edges.</string>
 +    <string name="s3_title_079">JPEG quality</string>
 +    <string name="s3_title_157">Tone mapper</string>
 +    <string name="s3_desc_007">ACES 2.0 perceptual tone and gamut mapping. 100 nit SDR rendering for sRGB or Display P3. Look controls are under Advanced tone &amp; color.</string>
-+    <string name="s3_desc_176">darktable sigmoid: same curve and parameters as darktable's sigmoid module. Defaults equal darktable's defaults; colorfulness 100% = off.</string>
++    <string name="s3_desc_176">darktable sigmoid: same curve and parameters as darktable\'s sigmoid module. Defaults equal darktable\'s defaults; colorfulness 100% = off.</string>
 +    <string name="s3_desc_006">ACES 2.0 look: exposure, contrast (around 18% grey) and saturation are applied in ACEScg before the 100 nit output transform.</string>
 +    <string name="s3_desc_096">OpenDRT v1.1.0 by Jed Smith (GPL-3.0). Pick a look or tonescale preset to load its upstream values, then fine-tune every OpenDRT parameter below. SDR 100 nit, sRGB or Display P3 output.</string>
 +    <string name="s3_desc_097">OpenDRT · %1$s</string>
@@ -2337,7 +2337,7 @@ index 0000000..bb1972a
 +    <string name="s3_desc_058">Experimental. Uses the full-resolution RAW mode for single photos on supported rear lenses.</string>
 +    <string name="s3_title_177">vivo</string>
 +    <string name="s3_dlg_title_178">vivo high-res access</string>
-+    <string name="s3_desc_057">Experimental. Opens the camera with vivo's own-camera permission for full-size RAW. Used only by the H and F lenses, or by a Custom RAW reader of about 50 MP or more.</string>
++    <string name="s3_desc_057">Experimental. Opens the camera with vivo\'s own-camera permission for full-size RAW. Used only by the H and F lenses, or by a Custom RAW reader of about 50 MP or more.</string>
 +    <string name="s3_title_126">Redmi Note 15 Pro 5G</string>
 +    <string name="s3_dlg_title_083">Lenses shown in switcher</string>
 +    <string name="s3_desc_034">Choose 12.5 MP, 50 MP, 200→50 MP, 2× / 4× sensor RAW or DCG14 in the lens switcher. Root must be active and granted to RawLens. Sensor setup is automatic; camera settings are restored when the session closes.</string>
@@ -2372,15 +2372,15 @@ index 0000000..bb1972a
 +    <string name="s3_desc_070">HAL face detection steers AF/AE to the largest face (sand box). Tap targets override faces; manual sensor modes ignore the regions but still show boxes.</string>
 +    <string name="s3_title_067">Focus point</string>
 +    <string name="s3_desc_009">AF-C point: a tap moves the continuous-AF area to that spot and keeps tracking there (no lock, no 10 s timeout) until AE/AF reset or double-tap. Press-and-hold still locks AF-S ∞. Off = tap runs a one-shot AF-S lock. Lenses without AF regions or continuous AF fall back to AF-S.</string>
-+    <string name="s3_desc_038">Classic film SLR click. Follows Android silent/vibrate mode and system sound volume. Touch vibration follows Android's haptic feedback setting.</string>
++    <string name="s3_desc_038">Classic film SLR click. Follows Android silent/vibrate mode and system sound volume. Touch vibration follows Android\'s haptic feedback setting.</string>
 +    <string name="s3_desc_095">One vibration per photo or burst. 0% disables vibration. On phones without intensity control, strength adjusts pulse length.</string>
 +    <string name="s3_dlg_title_048">DNG writer backend</string>
 +    <string name="s3_dlg_title_046">DNG compression</string>
 +    <string name="s3_desc_164">Uses lossless JPEG for MFSR and LK-R Lite DNGs. Leave off for the widest RAW editor compatibility.</string>
 +    <string name="s3_desc_023">Automatic uses camera detection. RAW only also disables the ISP viewfinder. Preview + RAW requires both streams. Switch back to Automatic if the camera cannot start.</string>
 +    <string name="s3_desc_165">Uses the Xiaomi 13 Ultra workaround for eligible lenses by opening them through their logical camera. Try it if focus or exposure misbehaves on an auxiliary lens. Turn it off if lens switching or stabilization gets worse.</string>
-+    <string name="s3_desc_144">Shows the camera's own ISP preview (no noise reduction, no sharpening) instead of the RAW viewfinder, including full-resolution capture: less GPU, battery and heat while framing, but not the RAW look. Some phones cannot run a preview stream together with RAW; they stay on the RAW viewfinder.</string>
-+    <string name="s3_desc_118">RAW values before white balance, tone mapping or LOG gain. Spot follows the photo AE target; recording uses centre. Average shows the whole frame's mean EV and estimated clipped area (any RAW channel); recording measures its crop. Sparse sampling can miss tiny clipped highlights. This readout does not change exposure. Zebras mark clipping and the measured noise floor with diagonal stripes, using a learned model when available; without a reliable estimate they mark the black floor. False colour maps −10 to 0 RAW EV. Waiting means no fresh RAW data.</string>
++    <string name="s3_desc_144">Shows the camera\'s own ISP preview (no noise reduction, no sharpening) instead of the RAW viewfinder, including full-resolution capture: less GPU, battery and heat while framing, but not the RAW look. Some phones cannot run a preview stream together with RAW; they stay on the RAW viewfinder.</string>
++    <string name="s3_desc_118">RAW values before white balance, tone mapping or LOG gain. Spot follows the photo AE target; recording uses centre. Average shows the whole frame\'s mean EV and estimated clipped area (any RAW channel); recording measures its crop. Sparse sampling can miss tiny clipped highlights. This readout does not change exposure. Zebras mark clipping and the measured noise floor with diagonal stripes, using a learned model when available; without a reliable estimate they mark the black floor. False colour maps −10 to 0 RAW EV. Waiting means no fresh RAW data.</string>
 +    <string name="s3_desc_054">Draws thin colored contours along sharp edges during manual focus and tap-to-focus. The highlights appear only in the viewfinder.</string>
 +    <string name="s3_desc_143">Shows a 4× inset around the focus point while peaking is active.</string>
 +    <string name="s3_desc_098">Overlays, logs, and capture debug output live under the Debug tab.</string>
@@ -2400,7 +2400,7 @@ index 0000000..bb1972a
 +    <string name="s3_desc_040">Colour noise is always removed, following the measured noise, without colour bleeding. On: also cleans luma noise in shadows down to a fine, even grain; mid-tones and highlights are left untouched. Off: luma is not touched.</string>
 +    <string name="s3_desc_021">Auto: when the moment you press shows blown highlights, the last frames of the burst are taken 2 EV darker (and one 1.5 EV brighter when the shadows need it) and merged with the ZSL frames: highlights keep detail, the JPEG / Ultra HDR is tone-mapped. On: always. Off: a normal burst. Same frame count, same merge time.</string>
 +    <string name="s3_desc_093">On (default): the burst is taken around the shutter press (half before, half after, up to 0.3 s after) and the sharpest of the three middle frames is the reference, so moving subjects keep more frames. Off: frames before the press only, reference = sharpest of the newest three.</string>
-+    <string name="s3_desc_071">HDR+ takes a burst of RAW frames on one shutter press and merges them into a single photo. Combining the aligned frames lowers noise, so shadows are cleaner and more of the scene's dynamic range is usable than in one frame.\n\nStrength (%1$d–%2$d) sets how hard the frames are merged: higher is cleaner on still scenes but can ghost on motion. Auto strength picks it from the measured noise and motion and ignores the slider.\n\nAuto, Program and Manual capture a fresh burst; ZSL merges the frames already buffered.</string>
++    <string name="s3_desc_071">HDR+ takes a burst of RAW frames on one shutter press and merges them into a single photo. Combining the aligned frames lowers noise, so shadows are cleaner and more of the scene\'s dynamic range is usable than in one frame.\n\nStrength (%1$d–%2$d) sets how hard the frames are merged: higher is cleaner on still scenes but can ghost on motion. Auto strength picks it from the measured noise and motion and ignores the slider.\n\nAuto, Program and Manual capture a fresh burst; ZSL merges the frames already buffered.</string>
 +    <string name="s3_desc_099">Paper / reference tuning of MFSR. Defaults are the tuned values in code; values marked × multiply the automatic per-burst (light level) value. Changes apply to the next MFSR merge.</string>
 +    <string name="s3_desc_049">Defaults are the tuned values in code. Changes apply to the next LK-R merge; a value set back to its default follows future code updates again.</string>
 +    <string name="s3_desc_082">LK-R library unavailable on this build.</string>
