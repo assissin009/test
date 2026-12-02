@@ -1,7 +1,32 @@
 diff --git a/app/src/main/java/com/matthew/rawlens/DevelopQueueActivity.kt b/app/src/main/java/com/matthew/rawlens/DevelopQueueActivity.kt
-index d8eb090..d91ad2a 100644
+index d8eb090..a85c00e 100644
 --- a/app/src/main/java/com/matthew/rawlens/DevelopQueueActivity.kt
 +++ b/app/src/main/java/com/matthew/rawlens/DevelopQueueActivity.kt
+@@ -47,13 +47,13 @@ class DevelopQueueActivity : Activity() {
+     private fun column()=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
+     private fun dp(n: Int)=(n*resources.displayMetrics.density).toInt()
+     private fun text(value: String,size: Float=13f,color: Int=R.color.text_secondary)=TextView(this).apply {
+-        this.text=value;textSize=size;setTextColor(getColor(color));includeFontPadding=false
++        this.text=ZhTranslation.tr(value);textSize=size;setTextColor(getColor(color));includeFontPadding=false
+     }
+     private fun panel(radius: Int=20)=GradientDrawable().apply {
+         cornerRadius=dp(radius).toFloat();setColor(getColor(R.color.surface_container))
+     }
+     private fun button(value: String,action: ()->Unit)=Button(this).apply {
+-        this.text=value;RawLensUi.styleButton(this);setOnClickListener { action() }
++        this.text=ZhTranslation.tr(value);RawLensUi.styleButton(this);setOnClickListener { action() }
+     }
+     private fun icon(value: String,description: String,action: ()->Unit)=button(value,action).apply {
+         contentDescription=description;textSize=25f;setPadding(0,0,0,0)
+@@ -118,7 +118,7 @@ class DevelopQueueActivity : Activity() {
+     private fun closeSubPage() {
+         if(subTitle==null) return
+         subHost.removeAllViews();subHost.visibility=View.GONE;subTitle=null
+-        if(onSettings) { settingsPage.visibility=View.VISIBLE;heading.text="Export settings" }
++        if(onSettings) { settingsPage.visibility=View.VISIBLE;heading.text=ZhTranslation.tr("Export settings") }
+     }
+     private fun goBack(otherwise: ()->Unit) {
+         when {
 @@ -131,7 +131,7 @@ class DevelopQueueActivity : Activity() {
          settingsPage.removeAllViews()
          kit.subPages.clear()
@@ -36,6 +61,21 @@ index d8eb090..d91ad2a 100644
          JpegLookSettingsSection(kit, lookHost, cameraOnly = false).show(jpegQualityIndex)
          kit.polish()
      }
+@@ -197,12 +197,12 @@ class DevelopQueueActivity : Activity() {
+         settingsLink.removeAllViews()
+         settingsLink.addView(kit.navRow("Export settings",summary,R.drawable.ic_tune) {
+             onSettings=true;mainPage.visibility=View.GONE;settingsPage.visibility=View.VISIBLE
+-            heading.text="Export settings";importer.visibility=View.GONE;refreshQueue()
++            heading.text=ZhTranslation.tr("Export settings");importer.visibility=View.GONE;refreshQueue()
+         })
+     }
+     private fun showQueue() {
+         closeSubPage();saveExposure();onSettings=false;mainPage.visibility=View.VISIBLE;settingsPage.visibility=View.GONE
+-        heading.text="Develop queue";importer.visibility=View.VISIBLE;updateSettingsLink();refreshQueue()
++        heading.text=ZhTranslation.tr("Develop queue");importer.visibility=View.VISIBLE;updateSettingsLink();refreshQueue()
+     }
+     private fun handlePrimaryAction() {
+         if(onSettings) { showQueue();return }
 @@ -234,8 +234,8 @@ class DevelopQueueActivity : Activity() {
              val old=DevelopQueue.snapshot(this).map { row -> row.uri };DevelopQueue.clearCompleted(this);releaseUnused(old);refreshQueue();true
          }
@@ -48,9 +88,20 @@ index d8eb090..d91ad2a 100644
          }
          menu.show()
 diff --git a/app/src/main/java/com/matthew/rawlens/DngMetadataEditor.kt b/app/src/main/java/com/matthew/rawlens/DngMetadataEditor.kt
-index 42bf961..ed4dd53 100644
+index 42bf961..559a068 100644
 --- a/app/src/main/java/com/matthew/rawlens/DngMetadataEditor.kt
 +++ b/app/src/main/java/com/matthew/rawlens/DngMetadataEditor.kt
+@@ -72,8 +72,8 @@ internal fun MainActivity.showDngMetadataOverrideEditor() {
+         orientation = LinearLayout.VERTICAL
+         setPadding(dp(20), 0, dp(20), 0)
+         addView(TextView(this@showDngMetadataOverrideEditor).apply {
+-            text = "Camera $cameraId • $configured override group${if (configured == 1) "" else "s"} active\n" +
+-                "Device default preserves the DNG tags reported by this sensor. Custom replaces only the selected tag."
++            text = ZhTranslation.tr("Camera $cameraId • $configured override group${if (configured == 1) "" else "s"} active\n" +
++                "Device default preserves the DNG tags reported by this sensor. Custom replaces only the selected tag.")
+             setTextColor(getColor(R.color.text_secondary)); textSize = 12f
+             setPadding(0, 0, 0, dp(8))
+         })
 @@ -102,7 +102,7 @@ internal fun MainActivity.showDngMetadataOverrideEditor() {
          programAeProfileStore.hasProfile(cameraId)) { showProgramPanel() }
      row("Vendor keys", "Session + request tags for this lens",
@@ -60,6 +111,15 @@ index 42bf961..ed4dd53 100644
          .setView(ScrollView(this).apply { addView(content) })
          .setNeutralButton("Reset all", null).setNegativeButton("Close", null)
          .show().also { dialog ->
+@@ -186,7 +186,7 @@ internal fun MainActivity.showDngGroupDialog(
+         })
+     }
+     val toggle = SettingsSwitch(this).apply {
+-        text = "Use custom $title"
++        text = ZhTranslation.tr("Use custom $title")
+         isChecked = customInitially
+         isEnabled = available
+         setTextColor(getColor(R.color.text_primary))
 diff --git a/app/src/main/java/com/matthew/rawlens/EncodedVideoLutLibrary.kt b/app/src/main/java/com/matthew/rawlens/EncodedVideoLutLibrary.kt
 index 8847d50..97ea615 100644
 --- a/app/src/main/java/com/matthew/rawlens/EncodedVideoLutLibrary.kt
@@ -248,6 +308,58 @@ index a8d5743..a55cc04 100644
      fun jxlQualityLabel(quality: Int): String =
          if (currentJxlSettings.copy(quality = quality).isLossless) "JXL quality: lossless" else "JXL quality: $quality%"
      var jxlQuality = currentJxlSettings.quality.coerceIn(
+diff --git a/app/src/main/java/com/matthew/rawlens/LensDiscovery.kt b/app/src/main/java/com/matthew/rawlens/LensDiscovery.kt
+index abde705..2f4ffd7 100644
+--- a/app/src/main/java/com/matthew/rawlens/LensDiscovery.kt
++++ b/app/src/main/java/com/matthew/rawlens/LensDiscovery.kt
+@@ -19,14 +19,14 @@ enum class LensRouteKind(val sectionTitle: String) {
+ }
+ 
+ /** Coarse optical role derived from 35mm-equivalent focal length. */
+-enum class LensRole(val displayName: String) {
+-    ULTRA_WIDE("Ultra-wide"),
+-    WIDE("Wide"),
+-    NORMAL("Normal"),
+-    TELE("Tele"),
+-    SUPER_TELE("Super-tele"),
+-    FRONT("Front"),
+-    UNKNOWN("Lens");
++enum class LensRole(val displayName: String, val labelRes: Int) {
++    ULTRA_WIDE("Ultra-wide", R.string.ui_role_ultra_wide),
++    WIDE("Wide", R.string.ui_role_wide),
++    NORMAL("Normal", R.string.ui_role_normal),
++    TELE("Tele", R.string.ui_role_tele),
++    SUPER_TELE("Super-tele", R.string.ui_role_super_tele),
++    FRONT("Front", R.string.ui_role_front),
++    UNKNOWN("Lens", R.string.ui_role_lens);
+ 
+     companion object {
+         fun forEquivalentMm(equivalentMm: Float?): LensRole = when {
+@@ -114,6 +114,7 @@ data class LensGroup(
+  * recognizes. No focal length, zoom factor, or particular ID number is hard-coded.
+  */
+ class LensDiscovery(context: Context) {
++    private val appContext = context.applicationContext
+     private val manager = context.getSystemService(CameraManager::class.java)
+     private val executor = Executors.newSingleThreadExecutor()
+ 
+@@ -380,12 +381,13 @@ class LensDiscovery(context: Context) {
+             LensRouteKind.VENDOR_COMPOSITE -> "Vendor route $id"
+             LensRouteKind.UNAVAILABLE -> route
+         }
++        val roleName = appContext.getString(role.labelRes)
+         val title = if (equivalent != null) {
+-            "${role.displayName} · ≈${String.format(Locale.US, "%.0f", equivalent)} mm eq"
++            "$roleName · ≈${String.format(Locale.US, "%.0f", equivalent)} ${appContext.getString(R.string.ui_mm_eq)}"
+         } else if (focal != null) {
+-            "${role.displayName} · ${String.format(Locale.US, "%.2f", focal)} mm lens"
++            "$roleName · ${String.format(Locale.US, "%.2f", focal)} ${appContext.getString(R.string.ui_mm_lens)}"
+         } else {
+-            "${role.displayName} · Camera $id"
++            "$roleName · ${appContext.getString(R.string.ui_camera_word)} $id"
+         }
+         val probe = DiscoveredLens(
+             id = id,
 diff --git a/app/src/main/java/com/matthew/rawlens/LensOrderPage.kt b/app/src/main/java/com/matthew/rawlens/LensOrderPage.kt
 index 33eaf86..da4470e 100644
 --- a/app/src/main/java/com/matthew/rawlens/LensOrderPage.kt
@@ -274,9 +386,18 @@ index 33eaf86..da4470e 100644
                  rebuild()
                  refreshLensSwitcher()
 diff --git a/app/src/main/java/com/matthew/rawlens/LensSelection.kt b/app/src/main/java/com/matthew/rawlens/LensSelection.kt
-index 354e81d..2a51935 100644
+index 354e81d..8753000 100644
 --- a/app/src/main/java/com/matthew/rawlens/LensSelection.kt
 +++ b/app/src/main/java/com/matthew/rawlens/LensSelection.kt
+@@ -82,7 +82,7 @@ internal fun MainActivity.showLensDiscovery(firstRun: Boolean, retestAf: Boolean
+             addView(ProgressBar(this@showLensDiscovery).apply { isIndeterminate = true },
+                 LinearLayout.LayoutParams(dp(24), dp(24)))
+             progressText = TextView(this@showLensDiscovery).apply {
+-                text = "Setting up lenses…"
++                text = getString(R.string.ui_lens_setup)
+                 setTextColor(getColor(R.color.text_primary))
+                 textSize = 14f
+                 setPadding(dp(12), 0, 0, 0)
 @@ -109,8 +109,8 @@ internal fun MainActivity.showLensDiscovery(firstRun: Boolean, retestAf: Boolean
          }
      } else {
@@ -288,15 +409,111 @@ index 354e81d..2a51935 100644
              .setCancelable(true)
              .show()
      }
-@@ -133,7 +133,7 @@ internal fun MainActivity.showLensDiscovery(firstRun: Boolean, retestAf: Boolean
+@@ -133,8 +133,8 @@ internal fun MainActivity.showLensDiscovery(firstRun: Boolean, retestAf: Boolean
              var restart = false
              runOnUiThread {
                  controllerIfReady?.let { restart = it.isRunning(); it.stop() }
 -                progressDialog?.setMessage("Testing autofocus on ${toProbe.size} route(s)…\nPoint the camera at something with detail.")
+-                progressText?.text = "Setting up lenses… point at something with detail"
 +                progressDialog?.setMessage(getString(R.string.s3_dlg_msg_153, toProbe.size))
-                 progressText?.text = "Setting up lenses… point at something with detail"
++                progressText?.text = getString(R.string.ui_lens_setup_detail)
                  stopped.countDown()
              }
+             stopped.await()
+@@ -188,7 +188,7 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+     }.resourceId
+ 
+     val done = Button(this).apply {
+-        text = "Choose at least one lens"
++        text = getString(R.string.ui_lens_choose_one)
+         RawLensUi.styleButton(this, false)
+         isEnabled = false
+     }
+@@ -196,8 +196,8 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+         val n = checked.size
+         done.isEnabled = n > 0
+         RawLensUi.styleButton(done, n > 0)
+-        done.text = if (n == 0) "Choose at least one lens"
+-            else "Continue with $n lens${if (n == 1) "" else "es"}"
++        done.text = if (n == 0) getString(R.string.ui_lens_choose_one)
++            else getString(R.string.ui_lens_continue, n)
+     }
+ 
+     // Same rounded-card column as the Settings pages: headings start cards,
+@@ -253,7 +253,7 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+                 })
+                 addView(TextView(context).apply {
+                     text = listOfNotNull(
+-                        "Camera ${lens.id}",
++                        "${getString(R.string.ui_camera_word)} ${lens.id}",
+                         lens.megapixels?.let { "%.0f MP".format(it) }
+                     ).joinToString(" · ")
+                     textSize = 13f
+@@ -272,7 +272,7 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+     }
+     var dismissList: () -> Unit = {}
+     DeviceLensProfiles.matching().firstOrNull()?.let { profile ->
+-        column.addView(heading("Recommended for this phone"))
++        column.addView(heading(getString(R.string.ui_lens_recommended)))
+         column.addView(LinearLayout(this).apply {
+             orientation = LinearLayout.VERTICAL
+             setBackgroundResource(selectable)
+@@ -281,12 +281,12 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+             isClickable = true
+             isFocusable = true
+             addView(TextView(context).apply {
+-                text = "Use the ${profile.name} setup"
++                text = getString(R.string.ui_lens_use_profile, profile.name)
+                 textSize = 15f
+                 setTextColor(getColor(R.color.accent))
+             })
+             addView(TextView(context).apply {
+-                text = "${profile.lenses.joinToString(" · ") { it.name }} — from rawr's tested profile"
++                text = "${profile.lenses.joinToString(" · ") { it.name }} " + getString(R.string.ui_lens_profile_from)
+                 textSize = 13f
+                 setTextColor(getColor(R.color.text_secondary))
+                 setPadding(0, dp(3), 0, 0)
+@@ -303,11 +303,11 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+     }
+     val (frontLenses, rearLenses) = available.partition { it.role == LensRole.FRONT }
+     if (rearLenses.isNotEmpty()) {
+-        column.addView(heading("Rear"))
++        column.addView(heading(getString(R.string.ui_lens_rear)))
+         rearLenses.forEach { column.addView(row(it)) }
+     }
+     if (frontLenses.isNotEmpty()) {
+-        column.addView(heading("Front"))
++        column.addView(heading(getString(R.string.ui_lens_front)))
+         frontLenses.forEach { column.addView(row(it)) }
+     }
+ 
+@@ -320,7 +320,7 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+         setPadding(dp(16), dp(28), dp(16), dp(20))
+     }
+     root.addView(TextView(this).apply {
+-        text = "Choose your lenses"
++        text = getString(R.string.ui_lens_pick_title)
+         textSize = 24f
+         typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+         isAccessibilityHeading = true
+@@ -328,7 +328,7 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+         setPadding(dp(16), 0, dp(16), 0)
+     })
+     root.addView(TextView(this).apply {
+-        text = "Each lens becomes a button in the viewfinder. Some phones list the same lens twice."
++        text = getString(R.string.ui_lens_pick_desc)
+         textSize = 13f
+         setTextColor(getColor(R.color.text_secondary))
+         setPadding(dp(16), dp(6), dp(16), 0)
+@@ -338,7 +338,7 @@ internal fun MainActivity.showFirstRunLensList(lenses: List<DiscoveredLens>) {
+         addView(column)
+     }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+     root.addView(TextView(this).apply {
+-        text = "You can change this anytime in Settings → Lenses."
++        text = getString(R.string.ui_lens_change_anytime)
+         textSize = 12f
+         gravity = Gravity.CENTER
+         setTextColor(getColor(R.color.text_muted))
 @@ -371,12 +371,12 @@ internal fun MainActivity.pickDeviceLensProfile(onApplied: () -> Unit) {
      if (profiles.isEmpty()) return
      fun confirm(profile: DeviceLensProfiles.Profile) {
@@ -321,12 +538,95 @@ index 354e81d..2a51935 100644
          .setItems(profiles.map { it.name }.toTypedArray()) { _, which -> confirm(profiles[which]) }
          .setNegativeButton("Cancel", null)
          .show()
+@@ -468,7 +468,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+         typeface = Typeface.DEFAULT_BOLD
+     })
+     top.addView(TextView(this).apply {
+-        text = "Choose one camera route per lens to show it in the viewfinder switcher."
++        text = ZhTranslation.tr("Choose one camera route per lens to show it in the viewfinder switcher.")
+         setTextColor(getColor(R.color.text_secondary))
+         textSize = 12f
+         setPadding(0, dp(4), 0, dp(8))
+@@ -476,7 +476,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+     // Switcher label style: zoom factors (0.6×, 1×, 3×) or 35 mm-equivalent focal lengths.
+     val zoomTitles = mutableListOf<Pair<TextView, DiscoveredLens>>()
+     top.addView(SettingsSwitch(this).apply {
+-        text = "Show focal lengths"
++        text = ZhTranslation.tr("Show focal lengths")
+         setTextColor(getColor(R.color.text_primary))
+         minHeight = dp(48)
+         isChecked = LensZoom.focalLabels(this@showLensSelection)
+@@ -497,11 +497,11 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+         button.ellipsize = android.text.TextUtils.TruncateAt.END
+     }
+     val selectAll = Button(this).apply {
+-        text = "One per lens"
++        text = ZhTranslation.tr("One per lens")
+         styleQuickButton(this)
+     }
+     val clear = Button(this).apply {
+-        text = "Clear"
++        text = ZhTranslation.tr("Clear")
+         styleQuickButton(this)
+     }
+     val selectParams = LinearLayout.LayoutParams(0, wrapContent(), 1f).apply { marginEnd = dp(8) }
+@@ -511,7 +511,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+     top.addView(quickRow)
+     top.addView(selectionSummary)
+     more.addView(TextView(this).apply {
+-        text = "More"
++        text = ZhTranslation.tr("More")
+         textSize = 12f
+         typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+         isAllCaps = true
+@@ -523,12 +523,12 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+         orientation = LinearLayout.HORIZONTAL
+         setPadding(0, 0, 0, dp(8))
+         addView(Button(context).apply {
+-            text = "Export profiles ZIP"
++            text = ZhTranslation.tr("Export profiles ZIP")
+             styleQuickButton(this)
+             setOnClickListener { lensProfilesTransfer.export() }
+         }, LinearLayout.LayoutParams(0, wrapContent(), 1f))
+         addView(Button(context).apply {
+-            text = "Import profiles ZIP"
++            text = ZhTranslation.tr("Import profiles ZIP")
+             styleQuickButton(this)
+             setOnClickListener { lensProfilesTransfer.import() }
+         }, LinearLayout.LayoutParams(0, wrapContent(), 1f))
+@@ -536,7 +536,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+     // Secondary action as a plain text link: a third full-width chip
+     // made the preset block dominate the screen.
+     val copyReport = TextView(this).apply {
+-        text = "Copy lens report"
++        text = ZhTranslation.tr("Copy lens report")
+         setTextColor(getColor(R.color.accent))
+         textSize = 12f
+         typeface = Typeface.DEFAULT_BOLD
 @@ -545,7 +545,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
      }
      var closeSelectionLater: () -> Unit = {}
      if (!firstRun && DeviceLensProfiles.matching().isNotEmpty()) more.addView(TextView(this).apply {
 -        text = "Load device profile"
 +        text = getString(R.string.s3_dlg_title_087)
+         setTextColor(getColor(R.color.accent))
+         textSize = 12f
+         typeface = Typeface.DEFAULT_BOLD
+@@ -554,7 +554,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+         setOnClickListener { pickDeviceLensProfile { closeSelectionLater() } }
+     }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, wrapContent()))
+     if (!firstRun) more.addView(TextView(this).apply {
+-        text = "Viewfinder order & names"
++        text = ZhTranslation.tr("Viewfinder order & names")
+         setTextColor(getColor(R.color.accent))
+         textSize = 12f
+         typeface = Typeface.DEFAULT_BOLD
+@@ -569,7 +569,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+     var closeSelection: () -> Unit = {}
+     closeSelectionLater = { closeSelection() }
+     val retestAf = TextView(this).apply {
+-        text = "Re-test autofocus"
++        text = ZhTranslation.tr("Re-test autofocus")
          setTextColor(getColor(R.color.accent))
          textSize = 12f
          typeface = Typeface.DEFAULT_BOLD
@@ -348,6 +648,88 @@ index 354e81d..2a51935 100644
              .setSingleChoiceItems(items, checked) { dialog, which ->
                  val picked = if (which == 0) null else sizes[which - 1]
                  rawSizePreferenceStore.set(lens.id, picked)
+@@ -755,7 +755,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+             listBody.addView(lensCard(head))
+             if (head.sensorModeSwitch) {
+                 listBody.addView(TextView(this).apply {
+-                    text = "Sensor-mode switch advertised here — special modes need a per-lens vendor key in Settings."
++                    text = ZhTranslation.tr("Sensor-mode switch advertised here — special modes need a per-lens vendor key in Settings.")
+                     setTextColor(getColor(R.color.text_muted))
+                     textSize = 11f
+                     setPadding(0, 0, 0, dp(8))
+@@ -800,7 +800,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+     }
+     val manualEntries = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+     val addManual = Button(this).apply {
+-        text = "Add lens ID"
++        text = ZhTranslation.tr("Add lens ID")
+         RawLensUi.styleButton(this)
+         setOnClickListener {
+             val id = manualId.text.toString().trim()
+@@ -831,14 +831,14 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+         }
+     }
+     listBody.addView(TextView(this).apply {
+-        text = "Add a lens manually"
++        text = ZhTranslation.tr("Add a lens manually")
+         setTextColor(getColor(R.color.text_primary))
+         textSize = 14f
+         typeface = Typeface.DEFAULT_BOLD
+         setPadding(0, dp(16), 0, dp(4))
+     })
+     listBody.addView(TextView(this).apply {
+-        text = "Enter any camera ID omitted by discovery. Tap Save to keep it; availability and RAW support depend on the camera service."
++        text = ZhTranslation.tr("Enter any camera ID omitted by discovery. Tap Save to keep it; availability and RAW support depend on the camera service.")
+         setTextColor(getColor(R.color.text_secondary))
+         textSize = 12f
+     })
+@@ -847,7 +847,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+     listBody.addView(manualEntries)
+     listBody.addView(virtualLensSection(lenses, ::zoomOf) { id -> checked[id] == true })
+     more.addView(TextView(this).apply {
+-        text = "Use direct physical IDs first. Greyed routes remain selectable for features unavailable directly, such as Xiaomi sensor modes or zoom."
++        text = ZhTranslation.tr("Use direct physical IDs first. Greyed routes remain selectable for features unavailable directly, such as Xiaomi sensor modes or zoom.")
+         setTextColor(getColor(R.color.text_muted))
+         textSize = 11f
+         setPadding(0, dp(8), 0, dp(4))
+@@ -901,7 +901,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+             setPadding(dp(20), dp(16), dp(20), dp(20))
+         }
+         root.addView(TextView(this).apply {
+-            text = "Add RAW lenses"
++            text = ZhTranslation.tr("Add RAW lenses")
+             setTextColor(getColor(R.color.text_primary))
+             textSize = 22f
+             typeface = Typeface.DEFAULT_BOLD
+@@ -914,7 +914,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+             )
+         )
+         val saveHint = TextView(this).apply {
+-            text = "Select at least one lens to continue"
++            text = ZhTranslation.tr("Select at least one lens to continue")
+             setTextColor(getColor(R.color.danger))
+             textSize = 12f
+             gravity = Gravity.CENTER
+@@ -983,7 +983,7 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+         setPadding(dp(12), dp(12), dp(12), dp(4))
+         addView(backButton, LinearLayout.LayoutParams(dp(48), dp(48)))
+         addView(TextView(context).apply {
+-            text = "Lenses"
++            text = ZhTranslation.tr("Lenses")
+             textSize = 22f
+             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+             setTextColor(getColor(R.color.text_primary))
+@@ -991,8 +991,8 @@ internal fun MainActivity.showLensSelection(lenses: List<DiscoveredLens>, firstR
+             setPadding(dp(12), 0, dp(4), 0)
+         }, LinearLayout.LayoutParams(0, wrapContent(), 1f))
+     }
+-    val saveButton = Button(this).apply { text = "Save"; RawLensUi.styleButton(this, true) }
+-    val cancelButton = Button(this).apply { text = "Cancel"; RawLensUi.styleButton(this, false) }
++    val saveButton = Button(this).apply { text = ZhTranslation.tr("Save"); RawLensUi.styleButton(this, true) }
++    val cancelButton = Button(this).apply { text = ZhTranslation.tr("Cancel"); RawLensUi.styleButton(this, false) }
+     val bottomBar = LinearLayout(this).apply {
+         orientation = LinearLayout.HORIZONTAL
+         setPadding(dp(20), dp(12), dp(20), dp(20))
 diff --git a/app/src/main/java/com/matthew/rawlens/MainActivity.kt b/app/src/main/java/com/matthew/rawlens/MainActivity.kt
 index 9b04112..7c103f1 100644
 --- a/app/src/main/java/com/matthew/rawlens/MainActivity.kt
@@ -420,9 +802,18 @@ index 9b04112..7c103f1 100644
              .apply {
                  if (exportedUri != null) {
 diff --git a/app/src/main/java/com/matthew/rawlens/MergesActivity.kt b/app/src/main/java/com/matthew/rawlens/MergesActivity.kt
-index 6109668..4c75ff7 100644
+index 6109668..6744ac4 100644
 --- a/app/src/main/java/com/matthew/rawlens/MergesActivity.kt
 +++ b/app/src/main/java/com/matthew/rawlens/MergesActivity.kt
+@@ -124,7 +124,7 @@ class MergesActivity : Activity() {
+             setOnClickListener { finish() }
+         }, LinearLayout.LayoutParams(dp(48), dp(48)))
+         header.addView(TextView(this).apply {
+-            text = "Offline merge"
++            text = ZhTranslation.tr("Offline merge")
+             textSize = 26f
+             setTextColor(getColor(R.color.text_primary))
+             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 @@ -189,7 +189,7 @@ class MergesActivity : Activity() {
              }
          }
@@ -441,6 +832,15 @@ index 6109668..4c75ff7 100644
                      .setSingleChoiceItems(choices.map { it.label }.toTypedArray(), choices.indexOf(exportRotation)) { dialog, selected ->
                          exportRotation = choices[selected]
                          saveTakeOptions()
+@@ -282,7 +282,7 @@ class MergesActivity : Activity() {
+ 
+     private fun reloadTakes() {
+         val generation = ++loadingGeneration
+-        detailLine.text = "Loading burst takes…"
++        detailLine.text = ZhTranslation.tr("Loading burst takes…")
+         Thread({
+             val staged = BurstMergeTakes.loadStage(stageDir())
+             val granted = SidecarTreeAccess.savedTreeUri(this)?.let {
 @@ -432,7 +432,7 @@ class MergesActivity : Activity() {
          fun action(label: String, action: () -> Unit) {
              menu.addView(optionButton(label).apply {
@@ -450,6 +850,15 @@ index 6109668..4c75ff7 100644
                  setOnClickListener { popup.dismiss(); action() }
              }, LinearLayout.LayoutParams(-1, dp(48)))
          }
+@@ -444,7 +444,7 @@ class MergesActivity : Activity() {
+         action("Reset merge options") {
+             takePrefs(name).edit().clear().apply()
+             choose(row?.file, pub)
+-            statusLine.text = "Merge options reset for this take"
++            statusLine.text = ZhTranslation.tr("Merge options reset for this take")
+         }
+         action("Share burst file") {
+             try {
 @@ -476,7 +476,7 @@ class MergesActivity : Activity() {
              }
          }
@@ -472,6 +881,24 @@ index 6109668..4c75ff7 100644
                  if (mergeRunning.get()) return@setPositiveButton
                  Thread({
                      try {
+@@ -529,7 +529,7 @@ class MergesActivity : Activity() {
+             pendingExport = null
+             val destination = data?.data
+             if (resultCode == RESULT_OK && source != null && destination != null) {
+-                statusLine.text = "Saving burst file…"
++                statusLine.text = ZhTranslation.tr("Saving burst file…")
+                 Thread({
+                     try {
+                         val expected = source.first?.length() ?: requireNotNull(source.second).sizeBytes
+@@ -540,7 +540,7 @@ class MergesActivity : Activity() {
+                                 ?: error("Could not open destination")).use { output -> input.copyTo(output) }
+                         }
+                         check(copied > 0 && (expected <= 0 || copied == expected)) { "Incomplete burst copy" }
+-                        runOnUiThread { statusLine.text = "Burst file saved"; reloadTakes() }
++                        runOnUiThread { statusLine.text = ZhTranslation.tr("Burst file saved"); reloadTakes() }
+                     } catch (failure: Exception) {
+                         runCatching { android.provider.DocumentsContract.deleteDocument(contentResolver, destination) }
+                         runOnUiThread { statusLine.text = failure.message ?: "Could not save burst" }
 @@ -681,7 +681,7 @@ class MergesActivity : Activity() {
              override fun onStopTrackingTouch(bar: SeekBar?) {}
          })
@@ -508,6 +935,33 @@ index 6109668..4c75ff7 100644
              .setView(ScrollView(this).apply { addView(content) })
              .setPositiveButton("Done", null).show()
      }
+@@ -928,7 +928,7 @@ class MergesActivity : Activity() {
+ 
+     private fun stopBatchAfterCurrent() {
+         batchQueue?.clear()
+-        processAllButton.text = "Stopping after this take…"
++        processAllButton.text = ZhTranslation.tr("Stopping after this take…")
+         processAllButton.isEnabled = false
+     }
+ 
+@@ -970,7 +970,7 @@ class MergesActivity : Activity() {
+         progressBar.visibility = View.VISIBLE
+         progressBar.isIndeterminate = true
+         statusLine.text = ""
+-        progressLine.text = "Starting…"
++        progressLine.text = ZhTranslation.tr("Starting…")
+         val prefs = prefs()
+         val exportPrefs = exportPrefs()
+         val inputs = BurstMergeRunner.Inputs(
+@@ -1025,7 +1025,7 @@ class MergesActivity : Activity() {
+                     mergeRunning.set(false)
+                     progressBar.visibility = View.GONE
+                     renderList()
+-                    progressLine.text = "Merge failed"
++                    progressLine.text = ZhTranslation.tr("Merge failed")
+                     statusLine.text = (failure.message ?: failure.javaClass.simpleName).take(160)
+                     onFinished?.invoke(false, 0)
+                 }
 diff --git a/app/src/main/java/com/matthew/rawlens/PhotoLutSelection.kt b/app/src/main/java/com/matthew/rawlens/PhotoLutSelection.kt
 index c0d6bc2..60fecf9 100644
 --- a/app/src/main/java/com/matthew/rawlens/PhotoLutSelection.kt
@@ -665,24 +1119,89 @@ index 6dc3ada..3e5a730 100644
          .setView(ScrollView(this).apply { addView(container) })
          .setPositiveButton("Done", null)
          .show()
+diff --git a/app/src/main/java/com/matthew/rawlens/RawLensUi.kt b/app/src/main/java/com/matthew/rawlens/RawLensUi.kt
+index 06877c7..c302713 100644
+--- a/app/src/main/java/com/matthew/rawlens/RawLensUi.kt
++++ b/app/src/main/java/com/matthew/rawlens/RawLensUi.kt
+@@ -3,6 +3,7 @@ package com.matthew.rawlens
+ 
+ import android.app.AlertDialog
+ import android.content.Context
++import android.content.DialogInterface
+ import android.content.res.ColorStateList
+ import android.view.Gravity
+ import android.view.View
+@@ -239,10 +240,11 @@ internal class RawLensDialogBuilder(context: Context) : AlertDialog.Builder(cont
+     }
+ 
+     override fun setTitle(title: CharSequence?): RawLensDialogBuilder {
+-        super.setTitle(title)
+-        titleText = title
++        val shown = title?.toString()?.let { ZhTranslation.tr(it) }
++        super.setTitle(shown)
++        titleText = shown
+         super.setCustomTitle(TextView(context).apply {
+-            text = title
++            text = shown
+             textSize = 22f
+             setTypeface(typeface, android.graphics.Typeface.BOLD)
+             setTextColor(context.getColor(R.color.text_primary))
+@@ -254,6 +256,27 @@ internal class RawLensDialogBuilder(context: Context) : AlertDialog.Builder(cont
+ 
+     override fun setTitle(titleId: Int): RawLensDialogBuilder = setTitle(context.getText(titleId))
+ 
++    // ---- Runtime Chinese translation of dialog chrome (display only) ----
++    override fun setMessage(message: CharSequence?): RawLensDialogBuilder {
++        super.setMessage(message?.toString()?.let { ZhTranslation.tr(it) })
++        return this
++    }
++
++    override fun setPositiveButton(text: CharSequence?, listener: DialogInterface.OnClickListener?): RawLensDialogBuilder {
++        super.setPositiveButton(text?.toString()?.let { ZhTranslation.tr(it) }, listener)
++        return this
++    }
++
++    override fun setNegativeButton(text: CharSequence?, listener: DialogInterface.OnClickListener?): RawLensDialogBuilder {
++        super.setNegativeButton(text?.toString()?.let { ZhTranslation.tr(it) }, listener)
++        return this
++    }
++
++    override fun setNeutralButton(text: CharSequence?, listener: DialogInterface.OnClickListener?): RawLensDialogBuilder {
++        super.setNeutralButton(text?.toString()?.let { ZhTranslation.tr(it) }, listener)
++        return this
++    }
++
+     override fun create(): AlertDialog {
+         val back = if (!page) null else TextView(context).apply {
+             text = "←"
 diff --git a/app/src/main/java/com/matthew/rawlens/RecordingTools.kt b/app/src/main/java/com/matthew/rawlens/RecordingTools.kt
-index 489f3ae..d278904 100644
+index 489f3ae..03f1061 100644
 --- a/app/src/main/java/com/matthew/rawlens/RecordingTools.kt
 +++ b/app/src/main/java/com/matthew/rawlens/RecordingTools.kt
-@@ -183,7 +183,7 @@ internal class RecordingTools(private val activity: MainActivity) : AutoCloseabl
+@@ -183,14 +183,15 @@ internal class RecordingTools(private val activity: MainActivity) : AutoCloseabl
          sleepDelay().let { if (it == 0) "Never" else "after ${it}s idle" }
  
      fun chooseSleepDelay(after: () -> Unit = {}) {
 -        AlertDialog.Builder(activity).setTitle("Preview sleep during recording")
+-            .setSingleChoiceItems(arrayOf("Never", "After 5 seconds", "After 10 seconds", "After 30 seconds", "After 60 seconds"),
 +        AlertDialog.Builder(activity).setTitle(activity.getString(R.string.s3_dlg_title_107))
-             .setSingleChoiceItems(arrayOf("Never", "After 5 seconds", "After 10 seconds", "After 30 seconds", "After 60 seconds"),
++            .setSingleChoiceItems(arrayOf("Never", "After 5 seconds", "After 10 seconds", "After 30 seconds", "After 60 seconds")
++                .map { ZhTranslation.tr(it) }.toTypedArray(),
                  sleepDelays.indexOf(sleepDelay())) { dialog, index ->
                  activity.lensPreferences().edit().putInt(KEY_SLEEP, sleepDelays[index]).apply()
+                 wakePreview()
+                 after()
+                 dialog.dismiss()
+-            }.setNegativeButton("Cancel", null).show()
++            }.setNegativeButton(ZhTranslation.tr("Cancel"), null).show()
+     }
+ 
+     private fun checkLens() {
 diff --git a/app/src/main/java/com/matthew/rawlens/SettingsAboutTab.kt b/app/src/main/java/com/matthew/rawlens/SettingsAboutTab.kt
-index d0aa4fc..ba2a073 100644
+index d0aa4fc..60092c7 100644
 --- a/app/src/main/java/com/matthew/rawlens/SettingsAboutTab.kt
 +++ b/app/src/main/java/com/matthew/rawlens/SettingsAboutTab.kt
-@@ -59,10 +59,10 @@ internal fun MainActivity.showAboutSettings(p: SettingsPage) {
+@@ -59,46 +59,46 @@ internal fun MainActivity.showAboutSettings(p: SettingsPage) {
          rawZslSettingsStatus = null
          sidecarSettingsStatus = null
          content.removeAllViews()
@@ -691,11 +1210,17 @@ index d0aa4fc..ba2a073 100644
          content.addView(TextView(this).apply {
              @Suppress("DEPRECATION")
 -            val versionName = packageManager.getPackageInfo(packageName, 0).versionName ?: "unknown"
+-            text = "RawLens $versionName\n\n" +
 +            val versionName = packageManager.getPackageInfo(packageName, 0).versionName ?: getString(R.string.about_version_unknown)
-             text = "RawLens $versionName\n\n" +
++            text = ZhTranslation.tr("RawLens $versionName\n\n" +
                  "Copyright © 2026 RawLens contributors\n\n" +
                  "RawLens is free software licensed under GNU GPL version 3 or later. " +
-@@ -74,31 +74,31 @@ internal fun MainActivity.showAboutSettings(p: SettingsPage) {
+                 "Its RapidRAW JPEG preprocessing is AGPLv3; the combined work is also subject to AGPLv3 section 13. " +
+                 "You may copy, modify, and redistribute it under the applicable licenses. " +
+                 "It comes with absolutely no warranty.\n\n" +
+                 "Exposure-policy design acknowledges PhotonCamera and contributor matthew777777. " +
+-                "Source code and notices accompany official releases."
++                "Source code and notices accompany official releases.")
              setTextColor(getColor(R.color.text_primary))
              textSize = 14f
          })
@@ -858,19 +1383,52 @@ index 50aef1e..bd3d0a4 100644
              text = "Enable capture sharpening"
              isChecked = settings.captureSharpening.enabled
 diff --git a/app/src/main/java/com/matthew/rawlens/SettingsDialog.kt b/app/src/main/java/com/matthew/rawlens/SettingsDialog.kt
-index 7b67aac..359ac60 100644
+index 7b67aac..fc2f3cf 100644
 --- a/app/src/main/java/com/matthew/rawlens/SettingsDialog.kt
 +++ b/app/src/main/java/com/matthew/rawlens/SettingsDialog.kt
-@@ -116,7 +116,7 @@ internal fun MainActivity.showSettings(initialTab: Int = SETTINGS_ROOT) {
+@@ -116,16 +116,16 @@ internal fun MainActivity.showSettings(initialTab: Int = SETTINGS_ROOT) {
  
      // Name and one-line summary per page, in page-index order.
      val pageInfo = listOf(
 -        "General" to "RAW capture, viewfinder, location, backup & restore",
+-        "Photo" to "File format, photo output and DNG tools",
+-        "Video" to "RAW and encoded video, audio, stabilization, monitoring",
+-        "Exposure" to "Shutter range, Program AE, HDR and bracketing",
+-        "Burst" to "Zero shutter lag, gyro sidecars, offline merges",
+-        "Merge" to "HDR+, MFSR and LK-R burst merges",
+-        "Details" to "RAW denoise (classic or network), capture sharpening",
+-        "Lenses" to "",
+-        "Debug" to "App log, camera diagnostics, debug frames",
+-        "About" to "Version, licences, updates",
 +        getString(R.string.settings_category_general) to getString(R.string.settings_category_general_summary),
-         "Photo" to "File format, photo output and DNG tools",
-         "Video" to "RAW and encoded video, audio, stabilization, monitoring",
-         "Exposure" to "Shutter range, Program AE, HDR and bracketing",
-@@ -260,7 +260,7 @@ internal fun MainActivity.showSettings(initialTab: Int = SETTINGS_ROOT) {
++        getString(R.string.ui_cat_photo) to getString(R.string.ui_cat_photo_summary),
++        getString(R.string.ui_cat_video) to getString(R.string.ui_cat_video_summary),
++        getString(R.string.ui_cat_exposure) to getString(R.string.ui_cat_exposure_summary),
++        getString(R.string.ui_cat_burst) to getString(R.string.ui_cat_burst_summary),
++        getString(R.string.ui_cat_merge) to getString(R.string.ui_cat_merge_summary),
++        getString(R.string.ui_cat_details) to getString(R.string.ui_cat_details_summary),
++        getString(R.string.ui_cat_lenses) to "",
++        getString(R.string.ui_cat_debug) to getString(R.string.ui_cat_debug_summary),
++        getString(R.string.ui_cat_about) to getString(R.string.ui_cat_about_summary),
+     )
+     val pageIcons = listOf(
+         R.drawable.ic_tune, R.drawable.ic_set_photo, R.drawable.ic_set_video, R.drawable.ic_set_exposure,
+@@ -134,10 +134,10 @@ internal fun MainActivity.showSettings(initialTab: Int = SETTINGS_ROOT) {
+     )
+     // The list as cards: a heading and the page indices under it.
+     val pageGroups = listOf(
+-        "Capture" to listOf(0, 1, 2, 3),
+-        "Processing" to listOf(4, 5, 6),
+-        "Camera" to listOf(SETTINGS_LENSES_TAB),
+-        "App" to listOf(8, 9),
++        getString(R.string.ui_group_capture) to listOf(0, 1, 2, 3),
++        getString(R.string.ui_group_processing) to listOf(4, 5, 6),
++        getString(R.string.ui_group_camera) to listOf(SETTINGS_LENSES_TAB),
++        getString(R.string.ui_group_app) to listOf(8, 9),
+     )
+     // Page handles: the Settings*Tab pages identify themselves by these when they
+     // report that they have filled the content column. They are never displayed.
+@@ -260,14 +260,14 @@ internal fun MainActivity.showSettings(initialTab: Int = SETTINGS_ROOT) {
          rawZslSettingsStatus = null
          sidecarSettingsStatus = null
          content.removeAllViews()
@@ -879,6 +1437,14 @@ index 7b67aac..359ac60 100644
          pageGroups.forEach { (group, pages) ->
              content.addView(kit.sectionTitle(group))
              pages.forEach { index ->
+                 val (name, pageSummary) = pageInfo[index]
+                 val summary = if (index != SETTINGS_LENSES_TAB) pageSummary else {
+                     val count = selectedLensIds().size
+-                    "$count RAW lens${if (count == 1) "" else "es"} enabled"
++                    getString(R.string.ui_lenses_enabled, count)
+                 }
+                 content.addView(kit.navRow(name, summary, pageIcons[index]) { goTab(index) },
+                     LinearLayout.LayoutParams(
 diff --git a/app/src/main/java/com/matthew/rawlens/SettingsExposureTab.kt b/app/src/main/java/com/matthew/rawlens/SettingsExposureTab.kt
 index c707c55..913aa1f 100644
 --- a/app/src/main/java/com/matthew/rawlens/SettingsExposureTab.kt
@@ -946,7 +1512,7 @@ index c707c55..913aa1f 100644
              text = "AF-C with focus point"
              setTextColor(getColor(R.color.text_primary))
 diff --git a/app/src/main/java/com/matthew/rawlens/SettingsGeneralTab.kt b/app/src/main/java/com/matthew/rawlens/SettingsGeneralTab.kt
-index c955d39..b0c1748 100644
+index c955d39..46fe1d1 100644
 --- a/app/src/main/java/com/matthew/rawlens/SettingsGeneralTab.kt
 +++ b/app/src/main/java/com/matthew/rawlens/SettingsGeneralTab.kt
 @@ -70,31 +70,31 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
@@ -996,18 +1562,27 @@ index c955d39..b0c1748 100644
              isChecked = hapticsEnabled
              setOnCheckedChangeListener { _, enabled ->
                  lensPreferences().edit().putBoolean(KEY_SHUTTER_HAPTICS, enabled).apply()
-@@ -115,8 +115,8 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+@@ -115,22 +115,22 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
          strengthSlider.visibility = strengthLabel.visibility
          content.addView(strengthLabel)
          content.addView(strengthSlider)
 -        content.addView(sectionDesc("One vibration per photo or burst. 0% disables vibration. On phones without intensity control, strength adjusts pulse length."))
 -        content.addView(sectionTitle("RAW capture"))
+-        content.addView(p.kit.navRow("DNG sensor calibration", "Black and white levels, noise and color") {
 +        content.addView(sectionDesc(getString(R.string.s3_desc_095)))
 +        content.addView(sectionTitle(getString(R.string.settings_general_raw_capture)))
-         content.addView(p.kit.navRow("DNG sensor calibration", "Black and white levels, noise and color") {
++        content.addView(p.kit.navRow(getString(R.string.ui_raw_dng_calibration), getString(R.string.ui_raw_dng_calibration_summary)) {
              showDngMetadataOverrideEditor()
          })
-@@ -130,7 +130,7 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+-        content.addView(p.kit.navRow("Vendor keys", "Per-lens session and request settings") {
++        content.addView(p.kit.navRow(getString(R.string.ui_raw_vendor_keys), getString(R.string.ui_raw_vendor_keys_summary)) {
+             showVendorKeysEditor()
+         })
+         content.addView(Button(this).apply {
+-            fun refresh() { text = "DNG writer backend: ${dngWriterBackend().label}" }
++            fun refresh() { text = getString(R.string.ui_raw_writer_backend_fmt, dngWriterBackend().label) }
+             refresh()
+             setOnClickListener {
                  val entries = DngWriterBackend.entries.toTypedArray()
                  val current = dngWriterBackend()
                  RawLensDialogBuilder(this@showGeneralSettings)
@@ -1016,7 +1591,20 @@ index c955d39..b0c1748 100644
                      .setSingleChoiceItems(entries.map { it.label }.toTypedArray(), current.ordinal) { dialog, which ->
                          val selected = entries[which]
                          lensPreferences().edit().putString(KEY_DNG_WRITER_BACKEND, selected.preferenceValue).apply()
-@@ -155,7 +155,7 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+@@ -144,18 +144,18 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+         })
+         content.addView(TextView(this).apply {
+             tag = "settings-description"
+-            text = "Android DngCreator is the default. AUTO falls back to TinyDNG. Compatibility applies lens shading to single-frame Bayer pixels for editors such as RapidRAW: permanent correction, larger uncompressed 32-bit files, no JXL. It requires a shading map or shading already applied by the camera. It does not straighten distortion or change merged/AI DNG saves."
++            text = getString(R.string.ui_raw_writer_desc)
+             setTextColor(getColor(R.color.text_secondary))
+             textSize = 11f
+         })
+         content.addView(Button(this).apply {
+-            fun refresh() { text = "DNG compression: ${dngCompression().label}" }
++            fun refresh() { text = getString(R.string.ui_raw_compression_fmt, dngCompression().label) }
+             refresh()
+             setOnClickListener {
                  val entries = DngCompression.entries.toTypedArray()
                  val current = dngCompression()
                  RawLensDialogBuilder(this@showGeneralSettings)
@@ -1025,7 +1613,26 @@ index c955d39..b0c1748 100644
                      .setSingleChoiceItems(entries.map { it.label }.toTypedArray(), current.ordinal) { dialog, which ->
                          val selected = entries[which]
                          lensPreferences().edit().putString(KEY_DNG_COMPRESSION, selected.preferenceValue).apply()
-@@ -186,10 +186,10 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+@@ -169,114 +169,106 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+         })
+         content.addView(TextView(this).apply {
+             tag = "settings-description"
+-            text = "Lossless JPEG uses standard DNG compression for Bayer DNGs, including packed captures and 16-bit HDR+ merges. " +
+-                "JXL stores the mosaic losslessly (DNG 1.7, like iPhone ProRAW) at roughly half the size. " +
+-                "Needs Lightroom / Adobe DNG Converter 16+ or Apple Photos — darktable and most LibRaw tools cannot read JXL DNGs yet. " +
+-                "Single-frame and HDR+ merged DNGs; packed, float, and linear DNGs do not use JXL. " +
+-                "Both compression formats preserve capture location."
++            text = getString(R.string.ui_raw_compression_desc)
+             setTextColor(getColor(R.color.text_secondary))
+             textSize = 11f
+         })
+ 
+         content.addView(SettingsSwitch(this).apply {
+-            text = "Lossless compression for linear DNGs"
++            text = getString(R.string.ui_raw_lossless_linear)
+             isChecked = lensPreferences().getBoolean(LinearRgbDngSaver.KEY_LOSSLESS_JPEG, false)
+             setOnCheckedChangeListener { _, checked ->
+                 lensPreferences().edit().putBoolean(LinearRgbDngSaver.KEY_LOSSLESS_JPEG, checked).apply()
              }
          })
          content.addView(sectionDesc(
@@ -1036,9 +1643,15 @@ index c955d39..b0c1748 100644
 -        content.addView(sectionTitle("Viewfinder"))
 +        content.addView(sectionTitle(getString(R.string.settings_general_viewfinder)))
          content.addView(Button(this).apply {
-             fun refresh() { text = "RAW camera streams: ${controller.rawStreamMode().label}" }
+-            fun refresh() { text = "RAW camera streams: ${controller.rawStreamMode().label}" }
++            fun refresh() { text = getString(R.string.ui_vf_raw_streams_fmt, controller.rawStreamMode().label) }
              refresh()
-@@ -201,8 +201,7 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+             setOnClickListener {
+-                p.kit.chooseEnum("RAW camera streams", controller.rawStreamMode(), { it.label }) { picked ->
++                p.kit.chooseEnum(getString(R.string.ui_vf_raw_streams), controller.rawStreamMode(), { it.label }) { picked ->
+                     controller.setRawStreamMode(picked)
+                     refresh()
+                 }
              }
          })
          content.addView(sectionDesc(
@@ -1047,8 +1660,11 @@ index c955d39..b0c1748 100644
 +            getString(R.string.s3_desc_023)
          ))
          content.addView(p.kit.settingsCheck(
-             "Physical camera compatibility", controller.physicalCameraCompatibilityEnabled()
-@@ -212,9 +211,7 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+-            "Physical camera compatibility", controller.physicalCameraCompatibilityEnabled()
++            getString(R.string.ui_vf_physical_compat), controller.physicalCameraCompatibilityEnabled()
+         ).apply {
+             setOnCheckedChangeListener { _, checked ->
+                 controller.setPhysicalCameraCompatibilityEnabled(checked)
              }
          })
          content.addView(sectionDesc(
@@ -1057,9 +1673,11 @@ index c955d39..b0c1748 100644
 -                "Turn it off if lens switching or stabilization gets worse."
 +            getString(R.string.s3_desc_165)
          ))
-         content.addView(p.kit.settingsCheck("Always use ISP preview", ispPreviewAlways()).apply {
+-        content.addView(p.kit.settingsCheck("Always use ISP preview", ispPreviewAlways()).apply {
++        content.addView(p.kit.settingsCheck(getString(R.string.ui_vf_isp_preview), ispPreviewAlways()).apply {
              setOnCheckedChangeListener { _, checked ->
-@@ -223,10 +220,7 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+                 setIspPreviewAlways(checked)
+                 setStatus(if (checked) "ISP PREVIEW • ON" else "ISP PREVIEW • OFF")
              }
          })
          content.addView(p.kit.sectionDesc(
@@ -1071,7 +1689,59 @@ index c955d39..b0c1748 100644
          ))
          // GPU VF: selectable superpixel resolution (480/640 full-rate / 960 balanced / 1080 detail).
          content.addView(Button(this).apply {
-@@ -273,10 +267,10 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+-            text = "Preview resolution: ${vfResolution}px"
++            fun refresh() { text = getString(R.string.ui_vf_preview_resolution_fmt, vfResolution) }
++            refresh()
+             setOnClickListener {
+-                p.kit.choose("Preview resolution", VfResolution.OPTIONS.toList(), vfResolution, { "${it}px" }) { picked ->
++                p.kit.choose(getString(R.string.ui_vf_preview_resolution), VfResolution.OPTIONS.toList(), vfResolution, { "${it}px" }) { picked ->
+                     selectVfResolution(picked)
+-                    text = "Preview resolution: ${vfResolution}px"
++                    refresh()
+                 }
+             }
+         })
+         content.addView(Button(this).apply {
+-            text = "Preview: " + vfPreviewModeChoice().let { (mode, label) -> label(mode) }
++            fun refresh() { text = getString(R.string.ui_vf_preview_fmt, vfPreviewModeChoice().let { (mode, label) -> label(mode) }) }
++            refresh()
+             setOnClickListener {
+                 val (mode, modeLabel) = vfPreviewModeChoice()
+-                p.kit.chooseEnum("Preview", mode, modeLabel) { picked ->
++                p.kit.chooseEnum(getString(R.string.ui_vf_preview), mode, modeLabel) { picked ->
+                     selectVfPreviewMode(picked)
+-                    text = "Preview: " + vfPreviewModeChoice().let { (mode, label) -> label(mode) }
++                    refresh()
+                 }
+             }
+         })
+         content.addView(Button(this).apply {
+-            fun refresh() { text = "Exposure overlay: ${rawExposureSettings.overlay.label}" }
++            fun refresh() { text = getString(R.string.ui_vf_exposure_overlay_fmt, rawExposureSettings.overlay.label) }
+             refresh()
+             setOnClickListener {
+-                p.kit.chooseEnum("Exposure overlay", rawExposureSettings.overlay, { it.label }) { picked ->
++                p.kit.chooseEnum(getString(R.string.ui_vf_exposure_overlay), rawExposureSettings.overlay, { it.label }) { picked ->
+                     saveRawExposureAssist(rawExposureSettings.copy(overlay = picked))
+                     refresh()
+                 }
+             }
+         })
+         content.addView(SettingsSwitch(this).apply {
+-            text = "RAW exposure meter"
++            text = getString(R.string.ui_vf_raw_exposure_meter)
+             isChecked = rawExposureSettings.spotMeter
+             setOnCheckedChangeListener { _, enabled -> saveRawExposureAssist(rawExposureSettings.copy(spotMeter = enabled)) }
+         })
+         content.addView(Button(this).apply {
+-            fun refresh() { text = "RAW meter: ${rawExposureSettings.meterMode.label}" }
++            fun refresh() { text = getString(R.string.ui_vf_raw_meter_fmt, rawExposureSettings.meterMode.label) }
+             refresh()
+             setOnClickListener {
+-                p.kit.chooseEnum("RAW meter", rawExposureSettings.meterMode, { it.label }) { picked ->
++                p.kit.chooseEnum(getString(R.string.ui_vf_raw_meter), rawExposureSettings.meterMode, { it.label }) { picked ->
+                     saveRawExposureAssist(rawExposureSettings.copy(meterMode = picked))
+                     refresh()
                  }
              }
          })
@@ -1085,7 +1755,7 @@ index c955d39..b0c1748 100644
              setTextColor(getColor(R.color.text_primary))
              isChecked = focusPeakingEnabled
              setOnCheckedChangeListener { _, enabled ->
-@@ -289,9 +283,9 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+@@ -289,9 +281,9 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
                  setStatus(if (enabled) "PEAKING ON" else "PEAKING OFF")
              }
          })
@@ -1097,7 +1767,7 @@ index c955d39..b0c1748 100644
              setTextColor(getColor(R.color.text_primary))
              isChecked = focusPeakingOverlay.magnifierEnabled
              setOnCheckedChangeListener { _, enabled ->
-@@ -299,14 +293,14 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+@@ -299,14 +291,14 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
                  lensPreferences().edit().putBoolean(KEY_FOCUS_MAGNIFIER, enabled).apply()
              }
          })
@@ -1115,7 +1785,7 @@ index c955d39..b0c1748 100644
                      focusPeakingColor = picked
                      lensPreferences().edit()
                          .putString(KEY_FOCUS_PEAKING_COLOR, focusPeakingColor.preferenceValue).apply()
-@@ -316,11 +310,11 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+@@ -316,11 +308,11 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
                  }
              }
          })
@@ -1130,7 +1800,7 @@ index c955d39..b0c1748 100644
              setTextColor(getColor(R.color.text_primary))
              isChecked = gpsEnabled()
              setOnCheckedChangeListener { button, enabled ->
-@@ -343,17 +337,17 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
+@@ -343,35 +335,35 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
              }
          })
  
@@ -1150,10 +1820,13 @@ index c955d39..b0c1748 100644
 -        content.addView(sectionDesc("One JSON file with every setting: camera, JPEG, video, exposure, burst, denoise, lenses, DNG calibration, and PROGRAM profiles. Importing replaces all settings and asks for a restart."))
 +        content.addView(sectionDesc(getString(R.string.s3_desc_094)))
          content.addView(Button(this).apply {
-             text = "Export settings to JSON"
+-            text = "Export settings to JSON"
++            text = getString(R.string.ui_export_settings_json)
              setOnClickListener { settingsTransfer.export() }
-@@ -362,16 +356,16 @@ internal fun MainActivity.showGeneralSettings(p: SettingsPage) {
-             text = "Import settings from JSON"
+         })
+         content.addView(Button(this).apply {
+-            text = "Import settings from JSON"
++            text = getString(R.string.ui_import_settings_json)
              setOnClickListener {
                  RawLensDialogBuilder(this@showGeneralSettings)
 -                    .setTitle("Import settings?")
@@ -1171,10 +1844,111 @@ index c955d39..b0c1748 100644
 -        p.kit.collapseSection("RAW capture", "RAW capture", "DNG calibration, compression and vendor keys")
 -        p.kit.collapseSection("Viewfinder", "Viewfinder", "Camera streams, preview, exposure overlay and RAW meter")
 -        p.kit.collapseSection("Settings backup", "Backup & restore", "Export or import your preferences")
-+        p.kit.collapseSection(getString(R.string.settings_general_raw_capture), getString(R.string.settings_general_raw_capture), "DNG calibration, compression and vendor keys")
-+        p.kit.collapseSection(getString(R.string.settings_general_viewfinder), getString(R.string.settings_general_viewfinder), "Camera streams, preview, exposure overlay and RAW meter")
-+        p.kit.collapseSection("Settings backup", getString(R.string.settings_general_backup_restore), "Export or import your preferences")
++        p.kit.collapseSection(getString(R.string.settings_general_raw_capture), getString(R.string.settings_general_raw_capture), getString(R.string.ui_collapse_raw))
++        p.kit.collapseSection(getString(R.string.settings_general_viewfinder), getString(R.string.settings_general_viewfinder), getString(R.string.ui_collapse_viewfinder))
++        p.kit.collapseSection("Settings backup", getString(R.string.settings_general_backup_restore), getString(R.string.ui_collapse_backup))
  }
+diff --git a/app/src/main/java/com/matthew/rawlens/SettingsKit.kt b/app/src/main/java/com/matthew/rawlens/SettingsKit.kt
+index f3daa98..e7bac44 100644
+--- a/app/src/main/java/com/matthew/rawlens/SettingsKit.kt
++++ b/app/src/main/java/com/matthew/rawlens/SettingsKit.kt
+@@ -22,7 +22,7 @@ internal class SettingsKit(
+     fun dp(value: Int): Int = (value * activity.resources.displayMetrics.density).toInt()
+ 
+     fun sectionTitle(text: String): TextView = TextView(activity).apply {
+-        this.text = text
++        this.text = ZhTranslation.tr(text)
+         // Quiet small-caps label above a card; the accent is kept for values and switches.
+         textSize = 12f
+         typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
+@@ -34,7 +34,7 @@ internal class SettingsKit(
+     }
+ 
+     fun sectionDesc(text: String): TextView = TextView(activity).apply {
+-        this.text = text
++        this.text = ZhTranslation.tr(text)
+         tag = "settings-description"
+         setTextColor(activity.getColor(R.color.text_secondary))
+         textSize = 13f
+@@ -43,13 +43,13 @@ internal class SettingsKit(
+ 
+     fun settingsButton(label: String, active: Boolean = false): Button =
+         Button(activity).apply {
+-            text = label
++            text = ZhTranslation.trRow(label)
+             styleButton(this, active)
+         }
+ 
+     fun settingsCheck(label: String, checked: Boolean): SettingsSwitch =
+         SettingsSwitch(activity).apply {
+-            text = label
++            text = ZhTranslation.trRow(label)
+             setTextColor(activity.getColor(R.color.text_primary))
+             isChecked = checked
+             setPadding(0, dp(2), 0, dp(2))
+@@ -65,15 +65,17 @@ internal class SettingsKit(
+      * [icon] adds a tinted badge in front, for the page list.
+      */
+     fun navRow(title: String, summary: String?, icon: Int? = null, onClick: () -> Unit): LinearLayout {
++        val shownTitle = ZhTranslation.tr(title)
++        val shownSummary = summary?.let { ZhTranslation.tr(it) }
+         val text = LinearLayout(activity).apply {
+             orientation = LinearLayout.VERTICAL
+             addView(TextView(activity).apply {
+-                this.text = title
++                this.text = shownTitle
+                 textSize = ROW_TITLE_SP
+                 setTextColor(activity.getColor(R.color.text_primary))
+             })
+-            if (summary != null) addView(TextView(activity).apply {
+-                this.text = summary
++            if (shownSummary != null) addView(TextView(activity).apply {
++                this.text = shownSummary
+                 textSize = ROW_VALUE_SP
+                 setTextColor(activity.getColor(R.color.text_secondary))
+                 setPadding(0, dp(3), 0, 0)
+@@ -115,9 +117,10 @@ internal class SettingsKit(
+      * rows never cycle to "the next" value on tap. [onPick] runs only for a new choice.
+      */
+     fun pick(title: String, labels: List<String>, current: Int, onPick: (Int) -> Unit) {
++        val shownLabels = labels.map { ZhTranslation.tr(it) }.toTypedArray()
+         RawLensDialogBuilder(activity)
+             .setTitle(title)
+-            .setSingleChoiceItems(labels.toTypedArray(), current) { dialog, which ->
++            .setSingleChoiceItems(shownLabels, current) { dialog, which ->
+                 dialog.dismiss()
+                 if (which != current) onPick(which)
+             }
+@@ -155,7 +158,7 @@ internal class SettingsKit(
+     private fun formatRowText(button: Button) {
+         val raw = button.text ?: return
+         if (raw.toString() == shownRowText[button]) return
+-        val plain = raw.toString().removeSuffix(" • tap to switch").removeSuffix("  ›")
++        val plain = ZhTranslation.trRow(raw.toString()).removeSuffix(" • tap to switch").removeSuffix("  ›")
+         val split = plain.indexOf(": ")
+         val title = if (split > 0) plain.substring(0, split) else plain
+         val value = if (split > 0) plain.substring(split + 2).trim() else ""
+@@ -246,9 +249,10 @@ internal class SettingsKit(
+     }
+ 
+     fun collapseSection(title: String, label: String, summary: String? = null) {
++        val shownTitle = ZhTranslation.tr(title)
+         val start = (0 until content.childCount).firstOrNull {
+             val child = content.getChildAt(it)
+-            child is TextView && child.tag == SettingsCardColumn.SECTION_TAG && child.text.toString().removeSuffix("  ⓘ") == title
++            child is TextView && child.tag == SettingsCardColumn.SECTION_TAG && child.text.toString().removeSuffix("  ⓘ") == shownTitle
+         } ?: return
+         val end = (start + 1 until content.childCount).firstOrNull {
+             val tag = content.getChildAt(it).tag
+@@ -267,7 +271,7 @@ internal class SettingsKit(
+             if (child is TextView && child.tag == "settings-description") {
+                 val title = heading
+                 if (title != null) {
+-                    help.getOrPut(title) { mutableListOf() }.add(child.text)
++                    help.getOrPut(title) { mutableListOf() }.add(ZhTranslation.tr(child.text.toString()))
+                     child.visibility = android.view.View.GONE
+                 }
+             }
 diff --git a/app/src/main/java/com/matthew/rawlens/SettingsMergeTab.kt b/app/src/main/java/com/matthew/rawlens/SettingsMergeTab.kt
 index b231891..6998d1a 100644
 --- a/app/src/main/java/com/matthew/rawlens/SettingsMergeTab.kt
@@ -1711,10 +2485,72 @@ index 7df9d03..e38f815 100644
              setMimeType("application/vnd.android.package-archive")
              setNotificationVisibility(
 diff --git a/app/src/main/java/com/matthew/rawlens/VendorKeyEditors.kt b/app/src/main/java/com/matthew/rawlens/VendorKeyEditors.kt
-index 190fc0a..ab957bb 100644
+index 190fc0a..2bf3b52 100644
 --- a/app/src/main/java/com/matthew/rawlens/VendorKeyEditors.kt
 +++ b/app/src/main/java/com/matthew/rawlens/VendorKeyEditors.kt
-@@ -219,12 +219,12 @@ internal fun MainActivity.showVendorKeysEditor(settingsKey: String? = null) {
+@@ -62,7 +62,7 @@ internal fun MainActivity.styleSettingsButton(button: Button, active: Boolean =
+ 
+ /** Accent section header matching the lens-picker groups. */
+ internal fun MainActivity.vendorSectionHeader(text: String): TextView = TextView(this).apply {
+-    this.text = text
++    this.text = ZhTranslation.tr(text)
+     setTextColor(getColor(R.color.accent))
+     textSize = 14f
+     typeface = Typeface.DEFAULT_BOLD
+@@ -73,7 +73,7 @@ internal fun MainActivity.vendorSectionHeader(text: String): TextView = TextView
+ /** Full-width chip action button. */
+ internal fun MainActivity.vendorActionButton(label: String, action: () -> Unit): Button =
+     Button(this).apply {
+-        text = label
++        text = ZhTranslation.tr(label)
+         styleSettingsButton(this)
+         setOnClickListener { action() }
+     }
+@@ -81,9 +81,11 @@ internal fun MainActivity.vendorActionButton(label: String, action: () -> Unit):
+ /** Two-line chip row: bold title on top, secondary detail below, centered. */
+ internal fun MainActivity.twoLineChipButton(title: String, detail: String, active: Boolean, action: () -> Unit): Button =
+     Button(this).apply {
+-        val full = "$title\n$detail"
++        val shownTitle = ZhTranslation.tr(title)
++        val shownDetail = ZhTranslation.tr(detail)
++        val full = "$shownTitle\n$shownDetail"
+         text = SpannableString(full).apply {
+-            setSpan(StyleSpan(Typeface.BOLD), 0, title.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
++            setSpan(StyleSpan(Typeface.BOLD), 0, shownTitle.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+         }
+         styleSettingsButton(this, active)
+         gravity = Gravity.CENTER
+@@ -121,10 +123,10 @@ internal fun MainActivity.showVendorKeysEditor(settingsKey: String? = null) {
+         orientation = LinearLayout.VERTICAL
+         setPadding(dp(20), 0, dp(20), 0)
+         addView(TextView(this@showVendorKeysEditor).apply {
+-            text = "${virtual?.let { "${it.switcherLabel} (camera ${it.baseCameraId})" } ?: "Camera $cameraId"} • ${profile.entries.size} keys ($onCount on)\n" +
++            text = ZhTranslation.tr("${virtual?.let { "${it.switcherLabel} (camera ${it.baseCameraId})" } ?: "Camera $cameraId"} • ${profile.entries.size} keys ($onCount on)\n" +
+                 "Session keys load before the session opens. " +
+                 "Request keys ride every capture. Black/white levels are not camera " +
+-                "keys — set them under Sensor levels."
++                "keys — set them under Sensor levels.")
+             setTextColor(getColor(R.color.text_secondary)); textSize = 12f
+             setPadding(0, 0, 0, dp(8))
+         })
+@@ -146,14 +148,14 @@ internal fun MainActivity.showVendorKeysEditor(settingsKey: String? = null) {
+         ).joinToString("\n")
+         if (applySummary.isNotEmpty()) {
+             addView(TextView(this@showVendorKeysEditor).apply {
+-                text = "Last builder/session result\n$applySummary"
++                text = ZhTranslation.tr("Last builder/session result\n$applySummary")
+                 setTextColor(getColor(R.color.text_secondary)); textSize = 12f
+                 setPadding(0, 0, 0, dp(8))
+             })
+         }
+         if (controller.vendorSessionNeedsReopen()) {
+             addView(TextView(this@showVendorKeysEditor).apply {
+-                text = "Saved session settings differ from the active session — reopen to retry."
++                text = ZhTranslation.tr("Saved session settings differ from the active session — reopen to retry.")
+                 setTextColor(getColor(R.color.danger)); textSize = 12f
+                 setTypeface(typeface, Typeface.BOLD)
+                 setPadding(0, 0, 0, dp(8))
+@@ -219,12 +221,12 @@ internal fun MainActivity.showVendorKeysEditor(settingsKey: String? = null) {
          controller.reopenCamera()
          setStatus("REOPENING")
      })
@@ -1729,7 +2565,12 @@ index 190fc0a..ab957bb 100644
              .setSingleChoiceItems(labels, rates.indexOf(profile.rawPreviewFps)) { dialog, which ->
                  if (updateVendorKeys(cameraId) { it.copy(rawPreviewFps = rates[which]) }) {
                      dialog.dismiss()
-@@ -238,7 +238,7 @@ internal fun MainActivity.showVendorKeysEditor(settingsKey: String? = null) {
+@@ -234,11 +236,11 @@ internal fun MainActivity.showVendorKeysEditor(settingsKey: String? = null) {
+             }.setNegativeButton("Cancel", null).show()
+     })
+     content.addView(TextView(this).apply {
+-        text = "RAW frame rate affects sensor mode selection, not LOG recording FPS. Reopen after changing it. Actual RAW cadence depends on the sensor and exposure."
++        text = ZhTranslation.tr("RAW frame rate affects sensor mode selection, not LOG recording FPS. Reopen after changing it. Actual RAW cadence depends on the sensor and exposure.")
          setTextColor(getColor(R.color.text_secondary)); textSize = 12f
      })
      val opmodeDetail = if (profile.operatingMode == 0) "Default (0)" else "${profile.operatingMode} — custom"
@@ -1738,7 +2579,7 @@ index 190fc0a..ab957bb 100644
          showOperatingModeDialog(cameraId, profile) {
              editor?.dismiss()
              showVendorKeysEditor(settingsKey)
-@@ -248,11 +248,11 @@ internal fun MainActivity.showVendorKeysEditor(settingsKey: String? = null) {
+@@ -248,11 +250,11 @@ internal fun MainActivity.showVendorKeysEditor(settingsKey: String? = null) {
      content.addView(vendorActionButton("Export keys (copy text)") {
          showVendorExportDialog(profile)
      })
@@ -1752,7 +2593,18 @@ index 190fc0a..ab957bb 100644
          .setView(ScrollView(this).apply { addView(content) })
          .setNeutralButton("Reset all", null).setNegativeButton("Close", null)
          .show().also { dialog ->
-@@ -301,7 +301,7 @@ internal fun MainActivity.showVendorKeyEditDialog(
+@@ -278,8 +280,8 @@ internal fun MainActivity.showVendorKeyEditDialog(
+         orientation = LinearLayout.VERTICAL
+         setPadding(dp(20), 0, dp(20), 0)
+         addView(TextView(this@showVendorKeyEditDialog).apply {
+-            text = "Names (section.key) or numeric tags (0x…). Numbers are decimal or 0x hex; " +
+-                "arrays take comma-separated values. Auto picks the type from the key and value."
++            text = ZhTranslation.tr("Names (section.key) or numeric tags (0x…). Numbers are decimal or 0x hex; " +
++                "arrays take comma-separated values. Auto picks the type from the key and value.")
+             setTextColor(getColor(R.color.text_secondary)); textSize = 12f
+         })
+     }
+@@ -301,7 +303,7 @@ internal fun MainActivity.showVendorKeyEditDialog(
      refreshType()
      typeButton.setOnClickListener {
          val labels = (listOf("Auto") + VendorKeyType.entries.map { it.label }).toTypedArray()
@@ -1761,7 +2613,7 @@ index 190fc0a..ab957bb 100644
              .setSingleChoiceItems(labels, type?.let { it.ordinal + 1 } ?: 0) { choice, which ->
                  type = VendorKeyType.entries.getOrNull(which - 1)
                  refreshType()
-@@ -310,7 +310,7 @@ internal fun MainActivity.showVendorKeyEditDialog(
+@@ -310,7 +312,7 @@ internal fun MainActivity.showVendorKeyEditDialog(
              .setNegativeButton("Cancel", null).show()
      }
      container.addView(typeButton)
@@ -1770,7 +2622,7 @@ index 190fc0a..ab957bb 100644
      val scopeButton = Button(this).apply { isAllCaps = false }
      val scopeOptions = listOf(
          listOf(VendorKeyScope.SESSION) to "Session (before open)",
-@@ -324,7 +324,7 @@ internal fun MainActivity.showVendorKeyEditDialog(
+@@ -324,7 +326,7 @@ internal fun MainActivity.showVendorKeyEditDialog(
      refreshScope()
      scopeButton.setOnClickListener {
          val labels = scopeOptions.map { it.second }.toTypedArray()
@@ -1779,7 +2631,7 @@ index 190fc0a..ab957bb 100644
              .setSingleChoiceItems(labels, scopeOptions.indexOfFirst { it.first == scopes }) { choice, which ->
                  scopes = scopeOptions[which].first
                  refreshScope()
-@@ -525,7 +525,7 @@ internal fun MainActivity.showVendorDiscoveryDialog(cameraId: String) {
+@@ -525,7 +527,7 @@ internal fun MainActivity.showVendorDiscoveryDialog(cameraId: String) {
          override fun afterTextChanged(s: android.text.Editable?) = refreshRows()
      })
      refreshRows()
@@ -1788,7 +2640,17 @@ index 190fc0a..ab957bb 100644
          .setView(ScrollView(this).apply { addView(body) })
          .setNegativeButton("Close", null).show()
  }
-@@ -549,7 +549,7 @@ internal fun MainActivity.showOperatingModeDialog(cameraId: String, profile: Ven
+@@ -541,15 +543,15 @@ internal fun MainActivity.showOperatingModeDialog(cameraId: String, profile: Ven
+         orientation = LinearLayout.VERTICAL
+         setPadding(dp(20), 0, dp(20), 0)
+         addView(TextView(this@showOperatingModeDialog).apply {
+-            text = "Non-zero opens the session through the vendor operating-mode " +
++            text = ZhTranslation.tr("Non-zero opens the session through the vendor operating-mode " +
+                 "path. Immediate API failures fall back to " +
+                 "the standard session; configuration may still fail later. " +
+-                "Session keys travel with the mode. Takes effect after reopen."
++                "Session keys travel with the mode. Takes effect after reopen.")
+             setTextColor(getColor(R.color.text_secondary)); textSize = 12f
          })
          addView(opmodeInput)
      }
@@ -1797,7 +2659,7 @@ index 190fc0a..ab957bb 100644
          .setView(ScrollView(this).apply { addView(container) })
          .setNegativeButton("Cancel", null)
          .setPositiveButton("Save", null).show()
-@@ -577,7 +577,7 @@ internal fun MainActivity.showPresetNameDialog(onName: (String) -> Unit) {
+@@ -577,7 +579,7 @@ internal fun MainActivity.showPresetNameDialog(onName: (String) -> Unit) {
          setPadding(dp(20), 0, dp(20), 0)
          addView(nameInput)
      }
@@ -1806,7 +2668,13 @@ index 190fc0a..ab957bb 100644
          .setView(container)
          .setNegativeButton("Cancel", null)
          .setPositiveButton("Save", null).show()
-@@ -621,7 +621,7 @@ internal fun MainActivity.showVendorExportDialog(profile: VendorKeyProfile) {
+@@ -616,12 +618,12 @@ internal fun MainActivity.showVendorExportDialog(profile: VendorKeyProfile) {
+         orientation = LinearLayout.VERTICAL
+         setPadding(dp(20), 0, dp(20), 0)
+         addView(TextView(this@showVendorExportDialog).apply {
+-            text = "Copy this text to share the key set with another phone."
++            text = ZhTranslation.tr("Copy this text to share the key set with another phone.")
+             setTextColor(getColor(R.color.text_secondary)); textSize = 12f
          })
          addView(pasteBox)
      }
@@ -1815,7 +2683,14 @@ index 190fc0a..ab957bb 100644
          .setView(ScrollView(this).apply { addView(container) })
          .setNegativeButton("Close", null)
          .setPositiveButton("Copy", null).show()
-@@ -652,7 +652,7 @@ internal fun MainActivity.showVendorImportDialog(cameraId: String) {
+@@ -646,13 +648,13 @@ internal fun MainActivity.showVendorImportDialog(cameraId: String) {
+         orientation = LinearLayout.VERTICAL
+         setPadding(dp(20), 0, dp(20), 0)
+         addView(TextView(this@showVendorImportDialog).apply {
+-            text = "Adds missing keys. Keeps this lens’s nonzero operating mode; otherwise imports the shared mode."
++            text = ZhTranslation.tr("Adds missing keys. Keeps this lens’s nonzero operating mode; otherwise imports the shared mode.")
+             setTextColor(getColor(R.color.text_secondary)); textSize = 12f
+         })
          addView(pasteBox)
          addView(resultLine)
      }
@@ -1915,12 +2790,490 @@ index 28a8e3f..98225b1 100644
          }
          return null // Lens discovery checks RAW routes after camera permission is granted.
      }
+diff --git a/app/src/main/java/com/matthew/rawlens/ZhTranslation.kt b/app/src/main/java/com/matthew/rawlens/ZhTranslation.kt
+new file mode 100644
+index 0000000..5e0850d
+--- /dev/null
++++ b/app/src/main/java/com/matthew/rawlens/ZhTranslation.kt
+@@ -0,0 +1,472 @@
++// SPDX-FileCopyrightText: 2026 RawLens contributors
++// SPDX-License-Identifier: GPL-3.0-or-later
++package com.matthew.rawlens
++
++import android.content.res.Resources
++
++/**
++ * Runtime display-layer translation for UI strings that are produced dynamically
++ * (enum labels, composed "Title: value" rows, inline descriptions) and therefore
++ * cannot go through string resources. Only takes effect when the device language
++ * is Simplified Chinese, so other locales keep the original English untouched.
++ *
++ * This is a pure display transformation: it never touches preference values,
++ * matching keys stored in Preferences, or file/log content.
++ */
++internal object ZhTranslation {
++    private val enabled: Boolean by lazy {
++        try {
++            val loc = Resources.getSystem().configuration.locales.get(0)
++            loc.language.equals("zh", ignoreCase = true)
++        } catch (_: Exception) {
++            false
++        }
++    }
++
++    private val map: Map<String, String> = buildMap {
++        // ---- generic dialog buttons ----
++        put("Got it", "知道了")
++        put("Cancel", "取消")
++        put("Close", "关闭")
++        put("Done", "完成")
++        put("Save", "保存")
++        put("Import", "导入")
++        put("Copy", "复制")
++        put("Keep", "保留")
++        put("Later", "稍后")
++        put("Back", "返回")
++        put("ON", "开")
++        put("OFF", "关")
++        put("Auto", "自动")
++        put("AUTO", "自动")
++        put("Manual", "手动")
++        put("Default", "默认")
++
++        // ---- settings home / categories (from a prior pass, may already be resources) ----
++        put("RAW & DNG tools", "RAW 与 DNG 工具")
++        put("File format, photo output and DNG tools", "文件格式、照片输出与 DNG 工具")
++        put("RAW and encoded video, audio, stabilization, monitoring", "RAW 与编码视频、音频、防抖、监看")
++        put("Shutter range, Program AE, HDR and bracketing", "快门范围、程序 AE、HDR 与包围曝光")
++        put("Zero shutter lag, gyro sidecars, offline merges", "零快门延迟、陀螺仪附属文件、离线合成")
++        put("HDR+, MFSR and LK-R burst merges", "HDR+、MFSR 与 LK-R 连拍合成")
++        put("RAW denoise (classic or network), capture sharpening", "RAW 降噪（经典或网络）、拍摄锐化")
++        put("App log, camera diagnostics, debug frames", "应用日志、相机诊断、调试帧")
++        put("Version, licences, updates", "版本、许可证、更新")
++        put("Capture", "拍摄")
++        put("Processing", "处理")
++        put("Camera", "相机")
++        put("App", "应用")
++
++        // ---- General / RAW capture page ----
++        put("Settings backup", "设置备份")
++        put("DNG calibration, compression and vendor keys", "DNG 校准、压缩与厂商键")
++        put("Camera streams, preview, exposure overlay and RAW meter", "相机流、预览、曝光叠加与 RAW 测光")
++        put("Export or import your preferences", "导出或导入你的偏好设置")
++        put("DNG sensor calibration", "DNG 传感器校准")
++        put("Black and white levels, noise and color", "黑白电平、噪点与色彩")
++        put("Vendor keys", "厂商键")
++        put("Per-lens session and request settings", "每镜头的会话与请求设置")
++        put("DNG writer backend", "DNG 写入后端")
++        put("DNG compression", "DNG 压缩")
++        put("Lossless compression for linear DNGs", "线性 DNG 无损压缩")
++        put("RAW camera streams", "RAW 相机流")
++        put("Physical camera compatibility", "物理相机兼容性")
++        put("Always use ISP preview", "始终使用 ISP 预览")
++        put("Preview resolution", "预览分辨率")
++        put("Preview", "预览")
++        put("Exposure overlay", "曝光叠加")
++        put("RAW exposure meter", "RAW 曝光测光")
++        put("RAW meter", "RAW 测光")
++        put("Export settings to JSON", "导出设置为 JSON")
++        put("Import settings from JSON", "导入 JSON 设置")
++
++        // ---- DNG writer backend / compression enum labels ----
++        put("AUTO (Android → TinyDNG fallback)", "自动（Android → TinyDNG 回退）")
++        put("ANDROID (official DngCreator)", "ANDROID（官方 DngCreator）")
++        put("TINYDNG v3", "TINYDNG v3")
++        put("Compatibility (lens shading baked)", "兼容模式（已烘焙镜头阴影）")
++        put("Uncompressed (widest compatibility)", "未压缩（兼容性最广）")
++        put("Lossless JPEG (broad compatibility)", "无损 JPEG（兼容性广）")
++        put("JXL lossless (DNG 1.7, smaller)", "JXL 无损（DNG 1.7，更小）")
++
++        // ---- RAW streams enum labels ----
++        put("Automatic", "自动")
++        put("RAW only", "仅 RAW")
++        put("Preview + RAW", "预览 + RAW")
++        put("RAW VF", "RAW 取景器")
++        put("JPG VF", "JPG 取景器")
++        put("Auto (RAW VF)", "自动（RAW 取景器）")
++
++        // ---- exposure overlay / meter enum labels ----
++        put("RAW zebras", "RAW 斑马纹")
++        put("RAW false colour", "RAW 伪彩")
++        put("Spot", "点测光")
++        put("Average", "平均测光")
++        put("Center weighted", "中央权重")
++        put("CENTER", "中央")
++        put("CENTER_WEIGHTED", "中央权重")
++
++        // ---- Video page ----
++        put("Record encoded video", "录制编码视频")
++        put("Encoded Video crop", "编码视频裁剪")
++        put("Output profile", "输出配置")
++        put("Frame rate", "帧率")
++        put("Resolution", "分辨率")
++        put("Demosaic", "去马赛克")
++        put("Monitoring & LUTs", "监看与 LUT")
++        put("Choose S-Log3 LUT", "选择 S-Log3 LUT")
++        put("Import LUT (.cube)", "导入 LUT（.cube）")
++        put("Selected LUT intensity", "所选 LUT 强度")
++        put("Remove imported LUT", "移除已导入的 LUT")
++        put("Bake LUT into S-Log3 recordings", "将 LUT 烘焙进 S-Log3 录制")
++        put("Video sound", "视频声音")
++        put("RAW Video", "RAW 视频")
++        put("RAW video", "RAW 视频")
++        put("RAW frame rate", "RAW 帧率")
++        put("Compression", "压缩")
++        put("Binning (half resolution)", "像素合并（半分辨率）")
++        put("Binning output", "合并输出")
++        put("DCT denoise", "DCT 降噪")
++        put("Save Gyroflow file (.gcsv)", "保存 Gyroflow 文件（.gcsv）")
++        put("Locks on record", "录制时锁定")
++        put("Lock exposure on record", "录制时锁定曝光")
++        put("Lock white balance on record", "录制时锁定白平衡")
++        put("Lock focus on record", "录制时锁定对焦")
++        put("Stabilization", "防抖")
++        put("Stabilized output", "防抖输出")
++        put("OG only", "仅 OG")
++        put("Stabilized only", "仅防抖")
++        put("Both", "两者")
++        put("Recording folder", "录制文件夹")
++        put("Choose recording folder", "选择录制文件夹")
++        put("Use Downloads/RawLens", "使用 Downloads/RawLens")
++        put("Recover older RAW recordings", "恢复较早的 RAW 录制")
++        put("CRAW compression, crop and capture options", "CRAW 压缩、裁剪与拍摄选项")
++        put("Preview sleep", "预览休眠")
++        put("Never", "从不")
++        put("After 5 seconds", "5 秒后")
++        put("After 10 seconds", "10 秒后")
++        put("After 30 seconds", "30 秒后")
++        put("After 60 seconds", "60 秒后")
++        put("Exposure, white balance and focus", "曝光、白平衡与对焦")
++        put("Output and motion settings", "输出与运动设置")
++        put("Storage and recovery", "存储与恢复")
++        put("S-Log3 assist and LUT settings", "S-Log3 辅助与 LUT 设置")
++
++        // ---- RAW video crop / binning enum labels ----
++        put("GATE", "全画幅")
++        put("RGB (best)", "RGB（最佳）")
++        put("CFA (cheap)", "CFA（低成本）")
++        put("Use camera default", "使用相机默认")
++        put("not advertised", "未声明")
++
++        // ---- Exposure page ----
++        put("Extended shutter range", "扩展快门范围")
++        put("RAW-driven Program AE", "RAW 驱动的程序 AE")
++        put("Show brightness targets", "显示亮度目标")
++        put("Hide brightness targets", "隐藏亮度目标")
++        put("Scene brightness", "场景亮度")
++        put("Reset brightness targets", "重置亮度目标")
++        put("Fixed", "固定")
++        put("Natural", "自然")
++        put("Protect highlights", "保护高光")
++        put("Dark scene", "暗场景")
++        put("Dim scene", "较暗场景")
++        put("Normal scene", "正常场景")
++        put("Bright scene", "明亮场景")
++        put("Lock", "锁定")
++        put("ISO min", "ISO 下限")
++        put("ISO max", "ISO 上限")
++        put("Digital gain past max ISO", "超过 ISO 上限的数字增益")
++        put("Shutter min", "快门下限")
++        put("Shutter max", "快门上限")
++        put("Metering", "测光")
++        put("ETTR", "ETTR")
++        put("RAW-measured single exposure", "RAW 测量的单次曝光")
++        put("Highlight headroom", "高光余量")
++        put("ISO ceiling", "ISO 上限")
++        put("SENSOR MAX", "传感器最大")
++        put("RAW HDR", "RAW HDR")
++        put("Two-exposure capture", "双曝光拍摄")
++        put("Exposure brackets", "曝光包围")
++        put("Wide bracket (±4 EV)", "宽包围（±4 EV）")
++        put("LK-R test bracket", "LK-R 测试包围")
++        put("Face-priority AF/AE", "人脸优先 AF/AE")
++        put("AF-C with focus point", "带对焦点的 AF-C")
++        put("NONE (both auto)", "无（两者自动）")
++
++        // ---- Merge page ----
++        put("MFSR", "MFSR")
++        put("Multi-frame super-resolution and Lab controls", "多帧超分辨率与 Lab 控制")
++        put("LK-R", "LK-R")
++        put("Lucas-Kanade merge, denoising and Lab controls", "Lucas-Kanade 合成、降噪与 Lab 控制")
++        put("HDR+ merge", "HDR+ 合成")
++        put("Automatic or manual merge strength", "自动或手动合成强度")
++        put("S.3 artefact rejection", "S.3 伪影抑制")
++        put("Zipper artefact correction", "拉链伪影校正")
++        put("Rexturation detail at 1×", "1× 纹理细节")
++        put("Green fit at 1×", "1× 绿色拟合")
++        put("RT capture sharpening", "RT 拍摄锐化")
++        put("Experimental two-band reconstruction", "实验性双频带重建")
++        put("Learned noise model", "学习式噪点模型")
++        put("Show MFSR Lab", "显示 MFSR Lab")
++        put("Bypass denoising", "跳过降噪")
++        put("Highlight recovery", "高光恢复")
++        put("Network denoise", "网络降噪")
++        put("NPU denoise", "NPU 降噪")
++        put("Shadow luminance denoise", "阴影亮度降噪")
++        put("Use middle frame as reference", "使用中间帧作为参考")
++        put("Show LK-R Lab", "显示 LK-R Lab")
++        put("Auto strength", "自动强度")
++
++        // ---- Details / denoise page ----
++        put("Details", "细节")
++        put("Enable RAW denoise", "启用 RAW 降噪")
++        put("Denoiser", "降噪器")
++        put("Remove", "移除")
++        put("Nothing", "无")
++        put("Luma and chroma", "亮度与色度")
++        put("Luma denoise", "亮度降噪")
++        put("Chroma denoise", "色度降噪")
++        put("Texture", "纹理")
++        put("Enable capture sharpening", "启用拍摄锐化")
++        put("Sharpening strength", "锐化强度")
++        put("Low", "低")
++
++        // ---- Photo / JPEG look page ----
++        put("Photo LUT", "照片 LUT")
++        put("Black & white", "黑白")
++        put("B&W: also keep colour DNG", "黑白：同时保留彩色 DNG")
++        put("Portrait background blur", "人像背景虚化")
++        put("Portrait aperture", "人像光圈")
++        put("Cat's-eye bokeh", "猫眼散景")
++        put("Active D-Lighting", "主动 D-Lighting")
++        put("Display P3 JPEG", "Display P3 JPEG")
++        put("Highlight reconstruction (inpaint opposed)", "高光重建（反向修复）")
++        put("JPEG chroma subsampling", "JPEG 色度采样")
++        put("False-color suppression", "伪彩抑制")
++        put("Purple defringe", "紫边去除")
++        put("JPEG quality", "JPEG 质量")
++        put("AgX look", "AgX 外观")
++        put("Base (default)", "基础（默认）")
++        put("Punchy", "鲜明")
++        put("AgX purity boost", "AgX 纯度增强")
++        put("Look preset", "外观预设")
++        put("Apply tonescale preset…", "应用色调缩放预设…")
++        put("Reset look", "重置外观")
++        put("Adaptive development exposure (AUTO and ZSL)", "自适应显影曝光（自动与 ZSL）")
++        put("Reset shadow and highlight adjustments", "重置阴影与高光调整")
++        put("Reset official AgX Base", "重置官方 AgX 基础")
++
++        // ---- Develop queue / export ----
++        put("Develop queue", "显影队列")
++        put("+ Import", "＋ 导入")
++        put("Import", "导入")
++        put("Export settings", "导出设置")
++        put("PHOTOS", "照片")
++        put("No photos queued", "队列中没有照片")
++        put("Tap Import to choose your DNGs.", "点按“导入”选择你的 DNG。")
++        put("Export photos", "导出照片")
++        put("Retry failed", "重试失败项")
++        put("Clear completed", "清除已完成")
++        put("About DNG imports", "关于 DNG 导入")
++        put("Export orientation", "导出方向")
++        put("Format", "格式")
++        put("Auto exposure", "自动曝光")
++        put("Manual exposure", "手动曝光")
++        put("From source", "来自源文件")
++
++        // ---- Merges / offline / burst ----
++        put("Offline merge", "离线合成")
++        put("Merges", "合成")
++        put("Develop DNGs · Import / export queue", "显影 DNG · 导入/导出队列")
++        put("Your bursts", "你的连拍")
++        put("No bursts yet", "暂无连拍")
++        put("Merge setup", "合成设置")
++        put("Method", "方法")
++        put("Fine detail with adaptive reconstruction", "自适应重建的精细细节")
++        put("Frames", "帧数")
++        put("Save as", "保存为")
++        put("Developed format", "显影格式")
++        put("Orientation", "方向")
++        put("Select a burst", "选择连拍")
++        put("Process all", "全部处理")
++        put("Save bursts for later merging", "保存连拍供后续合成")
++        put("RAW zero shutter lag", "RAW 零快门延迟")
++        put("Top up with fresh frames", "补充新帧")
++        put("Burst gyro sidecars", "连拍陀螺仪附属文件")
++        put("Choose photo folder", "选择照片文件夹")
++        put("Loading burst takes…", "正在加载连拍…")
++        put("Saving burst file…", "正在保存连拍文件…")
++        put("Burst file saved", "连拍文件已保存")
++        put("Merge failed", "合成失败")
++        put("Starting…", "正在开始…")
++        put("Stopping after this take…", "本张后停止…")
++        put("Merge options reset for this take", "本张的合成选项已重置")
++        put("Testing…", "测试中…")
++
++        // ---- Debug / about ----
++        put("Camera2 debug overlay", "Camera2 调试叠加")
++        put("RAW viewfinder debug overlay", "RAW 取景器调试叠加")
++        put("Save app logs", "保存应用日志")
++        put("Share latest log", "分享最新日志")
++
++        // ---- Lenses management / order ----
++        put("Quick setup", "快速设置")
++        put("Show front camera", "显示前置摄像头")
++        put("Shoot one frame per lens", "每个镜头拍摄一帧")
++        put("Automatic Ultra-wide", "自动超广角")
++        put("Add lens profile", "添加镜头配置")
++        put("Choose lens class", "选择镜头类别")
++        put("Available cameras", "可用相机")
++        put("Add lens profile by camera ID", "按相机 ID 添加镜头配置")
++        put("Save & order lenses", "保存并排序镜头")
++        put("Reload cameras", "重新加载相机")
++        put("Experimental HDR+ lens", "实验性 HDR+ 镜头")
++        put("Order & names", "顺序与名称")
++        put("VIEWFINDER BUTTONS", "取景器按钮")
++        put("tap to name", "点按以命名")
++        put("Reset to widest first, automatic names", "重置为最广角优先、自动命名")
++        put("Choose one camera route per lens to show it in the viewfinder switcher.", "为每个镜头选择一条相机通道，使其显示在取景器切换器中。")
++        put("Sensor-mode switch advertised here — special modes need a per-lens vendor key in Settings.", "此处声明了传感器模式切换 — 特殊模式需要在设置中为该镜头配置厂商键。")
++        put("Enter any camera ID omitted by discovery. Tap Save to keep it; availability and RAW support depend on the camera service.", "输入任何未被自动发现的相机 ID。点按“保存”保留；可用性与 RAW 支持取决于相机服务。")
++        put("Use direct physical IDs first. Greyed routes remain selectable for features unavailable directly, such as Xiaomi sensor modes or zoom.", "优先使用直接物理 ID。灰色通道仍可选择，用于直连不可用的功能，例如小米传感器模式或变焦。")
++        put("Show focal lengths", "显示焦距")
++        put("One per lens", "每镜头一个")
++        put("Clear", "清除")
++        put("More", "更多")
++        put("Export profiles ZIP", "导出配置 ZIP")
++        put("Import profiles ZIP", "导入配置 ZIP")
++        put("Copy lens report", "复制镜头报告")
++        put("Viewfinder order & names", "取景器顺序与名称")
++        put("Re-test autofocus", "重新测试对焦")
++        put("Add lens ID", "添加镜头 ID")
++        put("Add a lens manually", "手动添加镜头")
++        put("Use direct physical IDs first", "优先使用直接物理 ID")
++        put("Add RAW lenses", "添加 RAW 镜头")
++        put("Select at least one lens to continue", "至少选择一个镜头才能继续")
++        put("Lenses", "镜头")
++        put("Wide", "广角")
++        put("Front", "前置")
++        put("Normal", "标准")
++        put("Tele", "长焦")
++        put("Super-tele", "超长焦")
++        put("Ultra-wide", "超广角")
++        put("Lens", "镜头")
++
++        // ---- Monitoring & LUTs ----
++        put("Selected LUT intensity", "所选 LUT 强度")
++
++        // ---- About ----
++        put("Open source licences", "开源许可证")
++        put("Third-party credits and licences", "第三方致谢与许可条款")
++        put("Check for updates", "检查更新")
++        put("Check on startup", "启动时检查更新")
++
++        // ---- common value words ----
++        put("Enabled", "已启用")
++        put("HIGH", "高")
++        put("MEDIUM", "中")
++        put("LOW", "低")
++        put("Best", "最佳")
++        put("Fast", "快速")
++        put("Quality", "质量")
++        put("Open Gate", "全画幅")
++        put("Legacy", "旧版")
++        put("Balanced", "均衡")
++        put("Nothing", "无")
++
++        // ---- long help paragraphs (shown in the ⓘ dialogs) ----
++        put("Native libjpeg-turbo is used for SDR JPEG. Ultra HDR uses Android JPEG/R; quality still applies there, while chroma subsampling is controlled by the platform encoder.",
++            "SDR JPEG 使用原生 libjpeg-turbo。Ultra HDR 使用 Android JPEG/R，质量设置同样适用，而色度采样由平台编码器控制。")
++        put("Highlights: headroom protects the brightest pixels; sky protection protects broad bright areas.",
++            "高光：高光余量保护最亮的像素；天空保护保护大面积明亮区域。")
++        put("Shadow lift protects deep blacks. Highlight recovery is RapidRAW 1.7 Highlights (100% = slider -100): pulls bright tones while holding white. Set either to 0% to bypass it.",
++            "阴影提升保护深黑色。高光恢复采用 RapidRAW 1.7 高光算法（100% = 滑块 -100）：在保持白色的同时压亮高光区域。二者设为 0% 即禁用。")
++        put("Android forbids text sidecars under DCIM via MediaStore. RawLens asks for the photo folder on first install; choose DCIM/RawLens so burst.json + gyro/ land in DCIM/RawLens/<burst> next to the DNGs. Use the button above to re-grant after a reinstall or a revoked grant — no other permission is needed.",
++            "Android 通过 MediaStore 禁止在 DCIM 下写入文本附属文件。RawLens 会在首次安装时请求照片文件夹；请选择 DCIM/RawLens，使 burst.json 与 gyro/ 落在 DNG 旁边的 DCIM/RawLens/<连拍> 中。重装或授权被撤销后，用上方按钮重新授权 — 无需其它权限。")
++        put("The app's own logcat streams to its private folder and is mirrored to Download/RawLens/logs/ by itself (no permission needed, no taps): 8 MB sessions, newest 5 kept, crashes appended before the process dies. After a crash on launch, the next start re-exports that session and offers to share it.",
++            "应用自身的 logcat 会写入其私有文件夹，并自动镜像到 Download/RawLens/logs/（无需权限、无需点按）：每个会话 8 MB，保留最新的 5 个，崩溃时在进程结束前追加日志。启动崩溃后，下次启动会重新导出该会话并提供分享。")
++        put("When the gain ceiling binds, ETTR keeps the hand-motion shutter cap and accepts a darker frame instead of trading noise for blur.",
++            "当增益上限触顶时，ETTR 保持手持快门速度上限，宁可接收更暗的画面，也不以噪点换取模糊。")
++        put("Experimental. Available on any lens with manual RAW capture, or rooted Redmi DCG14 with AE always on. DCG14 meters each exposure separately using AE compensation; ISO may differ. Saves a 16-bit DNG from two sequential exposures, using the short exposure to recover clipped highlights. Does not reduce shadow noise. No alignment or motion correction; keep the phone and scene still. Overrides the release mode while enabled. Resets when the app restarts or you select an unsupported camera.",
++            "实验性功能。适用于任何支持手动 RAW 拍摄的镜头，或已 root 且 AE 常开的 Redmi DCG14。DCG14 通过 AE 补偿对每次曝光单独测光；ISO 可能不同。它由两次连续曝光保存为 16 位 DNG，用短曝光恢复过曝的高光。不降低阴影噪点。不做对齐或运动校正；请保持手机与场景静止。启用时会覆盖释放模式。应用重启或选择不支持的相机后会重置。")
++
++        // ---- vendor keys page help sentences (matched as substrings) ----
++        put("Session keys load before the session opens. Request keys ride every capture. Black/white levels are not camera keys — set them under Sensor levels.",
++            "会话键在会话打开前加载。请求键随每次拍摄发送。黑/白电平不是相机键 — 请在“传感器电平”下设置。")
++        put("RAW frame rate affects sensor mode selection, not LOG recording FPS. Reopen after changing it. Actual RAW cadence depends on the sensor and exposure.",
++            "RAW 帧率影响传感器模式选择，而非 LOG 录制帧率。更改后需重新打开。实际 RAW 节奏取决于传感器与曝光。")
++        put("Names (section.key) or numeric tags (0x…). Numbers are decimal or 0x hex; arrays take comma-separated values. Auto picks the type from the key and value.",
++            "名称（section.key）或数字标签（0x…）。数字为十进制或 0x 十六进制；数组用逗号分隔多个值。自动模式根据键和值选择类型。")
++        put("Non-zero opens the session through the vendor operating-mode path. Immediate API failures fall back to the standard session; configuration may still fail later. Session keys travel with the mode. Takes effect after reopen.",
++            "非零值会通过厂商工作模式通道打开会话。API 立即失败时会回退到标准会话；配置仍可能在之后失败。会话键随模式一同传递。重新打开后生效。")
++        put("Copy this text to share the key set with another phone.", "复制此文本即可与其他手机分享该键集。")
++        put("Adds missing keys. Keeps this lens’s nonzero operating mode; otherwise imports the shared mode.", "添加缺失的键。保留此镜头非零的工作模式；否则导入共享的模式。")
++        put("Saved session settings differ from the active session — reopen to retry.", "已保存的会话设置与当前会话不同 — 请重新打开后重试。")
++
++        // ---- vendor keys section headers / chips ----
++        put("Your keys", "你的键")
++        put("Add key", "添加键")
++        put("Add Vivo DCG preset (off)", "添加 vivo DCG 预设（关）")
++        put("Lens", "镜头")
++        put("Share", "分享")
++        put("Name", "名称")
++        put("Type", "类型")
++        put("Value", "值")
++        put("Session", "会话")
++        put("Request", "请求")
++        put("Session (before open)", "会话（打开前）")
++        put("Request (every capture)", "请求（每次拍摄）")
++        put("Session + request", "会话 + 请求")
++        put("Enabled", "已启用")
++        put("Auto", "自动")
++        put("section.key or 0x tag", "section.key 或 0x 标签")
++        put("Default (0)", "默认（0）")
++        put("— custom", "— 自定义")
++
++        // ---- DNG calibration page (substring matched) ----
++        put("Device default preserves the DNG tags reported by this sensor. Custom replaces only the selected tag.",
++            "设备默认保留此传感器报告的 DNG 标签。自定义仅替换所选标签。")
++
++        // ---- About page (substring matched, version number kept) ----
++        put("Copyright © 2026 RawLens contributors",
++            "版权所有 © 2026 RawLens 贡献者")
++        put("RawLens is free software licensed under GNU GPL version 3 or later. Its RapidRAW JPEG preprocessing is AGPLv3; the combined work is also subject to AGPLv3 section 13. You may copy, modify, and redistribute it under the applicable licenses. It comes with absolutely no warranty.",
++            "RawLens 是依据 GNU GPL 第 3 版或更高版本授权的免费软件。其 RapidRAW JPEG 预处理采用 AGPLv3；组合作品同样受 AGPLv3 第 13 条约束。你可以依照相应许可证复制、修改和再分发它。本软件不提供任何担保。")
++        put("Exposure-policy design acknowledges PhotonCamera and contributor matthew777777. Source code and notices accompany official releases.",
++            "曝光策略设计致谢 PhotonCamera 及贡献者 matthew777777。源代码与声明随正式版本一同提供。")
++    }
++
++    /** Translate a display string to Simplified Chinese when appropriate. */
++    internal fun tr(text: String): String {
++        if (!enabled) return text
++        map[text]?.let { return it }
++        // Composed "Title: value" rows: translate each side independently.
++        val idx = text.indexOf(": ")
++        if (idx > 0) {
++            val title = text.substring(0, idx)
++            val value = text.substring(idx + 2)
++            val titleZh = map[title] ?: title
++            val valueZh = map[value] ?: value
++            if (titleZh != title || valueZh != value) return "$titleZh: $valueZh"
++        }
++        // Substring replacement for long sentences embedded in concatenated paragraphs.
++        var result = text
++        for ((en, zh) in longPhrases) {
++            if (en.length >= 20 && result.contains(en)) result = result.replace(en, zh)
++        }
++        return result
++    }
++
++    /** Long sentences that may appear inside larger concatenated paragraphs. */
++    private val longPhrases: List<Pair<String, String>> by lazy {
++        map.filter { it.key.length >= 20 }.toList()
++    }
++
++    /** Translate a composed "Title: value" row, translating each part around the colon. */
++    internal fun trRow(text: String): String = tr(text)
++}
++
++/** Convenience extension for display strings. */
++internal fun String.zh(): String = ZhTranslation.tr(this)
 diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
 new file mode 100644
-index 0000000..7335d30
+index 0000000..5324beb
 --- /dev/null
 +++ b/app/src/main/res/values-zh-rCN/strings.xml
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,332 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- SPDX-FileCopyrightText: 2026 RawLens contributors -->
 +<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
@@ -2179,13 +3532,86 @@ index 0000000..7335d30
 +    <string name="s3_dlg_title_113">RAW 格式</string>
 +    <string name="s3_dlg_title_051">删除 %1$s？</string>
 +    <string name="s3_dlg_msg_078">其厂商键、RAW 尺寸/格式和 DNG 覆盖设置也会一并移除。</string>
++
++    <!-- Batch: UI acceptance screenshots -> Simplified Chinese -->
++    <string name="ui_group_capture">拍摄</string>
++    <string name="ui_group_processing">处理</string>
++    <string name="ui_group_camera">相机</string>
++    <string name="ui_group_app">应用</string>
++    <string name="ui_cat_photo">照片</string>
++    <string name="ui_cat_video">视频</string>
++    <string name="ui_cat_exposure">曝光</string>
++    <string name="ui_cat_burst">连拍</string>
++    <string name="ui_cat_merge">合成</string>
++    <string name="ui_cat_details">细节</string>
++    <string name="ui_cat_lenses">镜头</string>
++    <string name="ui_cat_debug">调试</string>
++    <string name="ui_cat_about">关于</string>
++    <string name="ui_cat_photo_summary">文件格式、照片输出与 DNG 工具</string>
++    <string name="ui_cat_video_summary">RAW 与编码视频、音频、防抖、监看</string>
++    <string name="ui_cat_exposure_summary">快门范围、程序自动曝光、HDR 与包围曝光</string>
++    <string name="ui_cat_burst_summary">零快门延迟、陀螺仪附带信息、离线合成</string>
++    <string name="ui_cat_merge_summary">HDR+、MFSR 与 LK-R 连拍合成</string>
++    <string name="ui_cat_details_summary">RAW 降噪（经典或网络）、拍摄锐化</string>
++    <string name="ui_cat_debug_summary">应用日志、相机诊断、调试帧</string>
++    <string name="ui_cat_about_summary">版本、许可、更新</string>
++    <string name="ui_lenses_enabled">已启用 %1$d 个 RAW 镜头</string>
++    <string name="ui_raw_dng_calibration">DNG 传感器校准</string>
++    <string name="ui_raw_dng_calibration_summary">黑白电平、噪点与色彩</string>
++    <string name="ui_raw_vendor_keys">厂商键</string>
++    <string name="ui_raw_vendor_keys_summary">每镜头的会话与请求设置</string>
++    <string name="ui_raw_writer_backend_fmt">DNG 写入后端：%1$s</string>
++    <string name="ui_raw_writer_desc">默认使用 Android DngCreator。AUTO 在失败时回退到 TinyDNG。「兼容」模式把镜头阴影校正烘焙进单帧拜耳像素，供 RapidRAW 等编辑器使用：永久校正、更大的未压缩 32 位文件、不含 JXL。它需要镜头阴影校正图，或相机已应用的阴影校正。它不会校正畸变，也不会改变合成/AI DNG 的保存。</string>
++    <string name="ui_raw_compression_fmt">DNG 压缩：%1$s</string>
++    <string name="ui_raw_compression_desc">无损 JPEG 对拜耳 DNG 使用标准 DNG 压缩，包括打包拍摄和 16 位 HDR+ 合成。JXL 以大约一半的体积无损保存马赛克（DNG 1.7，类似 iPhone ProRAW）。需要 Lightroom / Adobe DNG Converter 16+ 或 Apple Photos —— darktable 和多数 LibRaw 工具目前还无法读取 JXL DNG。适用于单帧和 HDR+ 合成 DNG；打包、浮点和线性 DNG 不使用 JXL。两种压缩格式都会保留拍摄位置。</string>
++    <string name="ui_raw_lossless_linear">线性 DNG 无损压缩</string>
++    <string name="ui_vf_raw_streams">RAW 相机流</string>
++    <string name="ui_vf_raw_streams_fmt">RAW 相机流：%1$s</string>
++    <string name="ui_vf_physical_compat">物理相机兼容性</string>
++    <string name="ui_vf_isp_preview">始终使用 ISP 预览</string>
++    <string name="ui_vf_preview_resolution">预览分辨率</string>
++    <string name="ui_vf_preview_resolution_fmt">预览分辨率：%1$dpx</string>
++    <string name="ui_vf_preview">预览</string>
++    <string name="ui_vf_preview_fmt">预览：%1$s</string>
++    <string name="ui_vf_exposure_overlay">曝光叠加</string>
++    <string name="ui_vf_exposure_overlay_fmt">曝光叠加：%1$s</string>
++    <string name="ui_vf_raw_exposure_meter">RAW 曝光测光</string>
++    <string name="ui_vf_raw_meter">RAW 测光表</string>
++    <string name="ui_vf_raw_meter_fmt">RAW 测光表：%1$s</string>
++    <string name="ui_collapse_raw">DNG 校准、压缩与厂商键</string>
++    <string name="ui_collapse_viewfinder">相机流、预览、曝光叠加与 RAW 测光</string>
++    <string name="ui_collapse_backup">导出或导入你的偏好设置</string>
++    <string name="ui_export_settings_json">导出设置为 JSON</string>
++    <string name="ui_import_settings_json">从 JSON 导入设置</string>
++    <string name="ui_lens_setup">正在设置镜头…</string>
++    <string name="ui_lens_setup_detail">正在设置镜头… 请对准有细节的物体</string>
++    <string name="ui_lens_choose_one">请至少选择一个镜头</string>
++    <string name="ui_lens_continue">继续使用 %1$d 个镜头</string>
++    <string name="ui_lens_recommended">本机推荐</string>
++    <string name="ui_lens_use_profile">使用 %1$s 方案</string>
++    <string name="ui_lens_profile_from">— 来自 rawr 的实测方案</string>
++    <string name="ui_lens_rear">后置</string>
++    <string name="ui_lens_front">前置</string>
++    <string name="ui_lens_pick_title">选择你的镜头</string>
++    <string name="ui_lens_pick_desc">每个镜头会成为取景器中的一个按钮。部分手机会重复列出同一镜头。</string>
++    <string name="ui_lens_change_anytime">你可以随时在「设置 → 镜头」中更改。</string>
++    <string name="ui_role_ultra_wide">超广角</string>
++    <string name="ui_role_wide">广角</string>
++    <string name="ui_role_normal">标准</string>
++    <string name="ui_role_tele">长焦</string>
++    <string name="ui_role_super_tele">超长焦</string>
++    <string name="ui_role_front">前置</string>
++    <string name="ui_role_lens">镜头</string>
++    <string name="ui_mm_eq">mm 等效</string>
++    <string name="ui_mm_lens">mm 镜头</string>
++    <string name="ui_camera_word">相机</string>
 +</resources>
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
 new file mode 100644
-index 0000000..aeb0c87
+index 0000000..209dd05
 --- /dev/null
 +++ b/app/src/main/res/values/strings.xml
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,332 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- SPDX-FileCopyrightText: 2026 RawLens contributors -->
 +<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
@@ -2444,4 +3870,77 @@ index 0000000..aeb0c87
 +    <string name="s3_dlg_title_113">RAW format</string>
 +    <string name="s3_dlg_title_051">Delete %1$s?</string>
 +    <string name="s3_dlg_msg_078">Its vendor keys, RAW size/format and DNG overrides are removed too.</string>
++
++    <!-- Batch: UI acceptance screenshots -> Simplified Chinese -->
++    <string name="ui_group_capture">Capture</string>
++    <string name="ui_group_processing">Processing</string>
++    <string name="ui_group_camera">Camera</string>
++    <string name="ui_group_app">App</string>
++    <string name="ui_cat_photo">Photo</string>
++    <string name="ui_cat_video">Video</string>
++    <string name="ui_cat_exposure">Exposure</string>
++    <string name="ui_cat_burst">Burst</string>
++    <string name="ui_cat_merge">Merge</string>
++    <string name="ui_cat_details">Details</string>
++    <string name="ui_cat_lenses">Lenses</string>
++    <string name="ui_cat_debug">Debug</string>
++    <string name="ui_cat_about">About</string>
++    <string name="ui_cat_photo_summary">File format, photo output and DNG tools</string>
++    <string name="ui_cat_video_summary">RAW and encoded video, audio, stabilization, monitoring</string>
++    <string name="ui_cat_exposure_summary">Shutter range, Program AE, HDR and bracketing</string>
++    <string name="ui_cat_burst_summary">Zero shutter lag, gyro sidecars, offline merges</string>
++    <string name="ui_cat_merge_summary">HDR+, MFSR and LK-R burst merges</string>
++    <string name="ui_cat_details_summary">RAW denoise (classic or network), capture sharpening</string>
++    <string name="ui_cat_debug_summary">App log, camera diagnostics, debug frames</string>
++    <string name="ui_cat_about_summary">Version, licences, updates</string>
++    <string name="ui_lenses_enabled">Enabled: %1$d RAW lens</string>
++    <string name="ui_raw_dng_calibration">DNG sensor calibration</string>
++    <string name="ui_raw_dng_calibration_summary">Black and white levels, noise and color</string>
++    <string name="ui_raw_vendor_keys">Vendor keys</string>
++    <string name="ui_raw_vendor_keys_summary">Per-lens session and request settings</string>
++    <string name="ui_raw_writer_backend_fmt">DNG writer backend: %1$s</string>
++    <string name="ui_raw_writer_desc">Android DngCreator is the default. AUTO falls back to TinyDNG. Compatibility applies lens shading to single-frame Bayer pixels for editors such as RapidRAW: permanent correction, larger uncompressed 32-bit files, no JXL. It requires a shading map or shading already applied by the camera. It does not straighten distortion or change merged/AI DNG saves.</string>
++    <string name="ui_raw_compression_fmt">DNG compression: %1$s</string>
++    <string name="ui_raw_compression_desc">Lossless JPEG uses standard DNG compression for Bayer DNGs, including packed captures and 16-bit HDR+ merges. JXL stores the mosaic losslessly (DNG 1.7, like iPhone ProRAW) at roughly half the size. Needs Lightroom / Adobe DNG Converter 16+ or Apple Photos — darktable and most LibRaw tools cannot read JXL DNGs yet. Single-frame and HDR+ merged DNGs; packed, float, and linear DNGs do not use JXL. Both compression formats preserve capture location.</string>
++    <string name="ui_raw_lossless_linear">Lossless compression for linear DNGs</string>
++    <string name="ui_vf_raw_streams">RAW camera streams</string>
++    <string name="ui_vf_raw_streams_fmt">RAW camera streams: %1$s</string>
++    <string name="ui_vf_physical_compat">Physical camera compatibility</string>
++    <string name="ui_vf_isp_preview">Always use ISP preview</string>
++    <string name="ui_vf_preview_resolution">Preview resolution</string>
++    <string name="ui_vf_preview_resolution_fmt">Preview resolution: %1$dpx</string>
++    <string name="ui_vf_preview">Preview</string>
++    <string name="ui_vf_preview_fmt">Preview: %1$s</string>
++    <string name="ui_vf_exposure_overlay">Exposure overlay</string>
++    <string name="ui_vf_exposure_overlay_fmt">Exposure overlay: %1$s</string>
++    <string name="ui_vf_raw_exposure_meter">RAW exposure meter</string>
++    <string name="ui_vf_raw_meter">RAW meter</string>
++    <string name="ui_vf_raw_meter_fmt">RAW meter: %1$s</string>
++    <string name="ui_collapse_raw">DNG calibration, compression and vendor keys</string>
++    <string name="ui_collapse_viewfinder">Camera streams, preview, exposure overlay and RAW meter</string>
++    <string name="ui_collapse_backup">Export or import your preferences</string>
++    <string name="ui_export_settings_json">Export settings to JSON</string>
++    <string name="ui_import_settings_json">Import settings from JSON</string>
++    <string name="ui_lens_setup">Setting up lenses…</string>
++    <string name="ui_lens_setup_detail">Setting up lenses… point at something with detail</string>
++    <string name="ui_lens_choose_one">Choose at least one lens</string>
++    <string name="ui_lens_continue">Continue with %1$d lens</string>
++    <string name="ui_lens_recommended">Recommended for this phone</string>
++    <string name="ui_lens_use_profile">Use the %1$s setup</string>
++    <string name="ui_lens_profile_from">— from rawr\'s tested profile</string>
++    <string name="ui_lens_rear">Rear</string>
++    <string name="ui_lens_front">Front</string>
++    <string name="ui_lens_pick_title">Choose your lenses</string>
++    <string name="ui_lens_pick_desc">Each lens becomes a button in the viewfinder. Some phones list the same lens twice.</string>
++    <string name="ui_lens_change_anytime">You can change this anytime in Settings → Lenses.</string>
++    <string name="ui_role_ultra_wide">Ultra-wide</string>
++    <string name="ui_role_wide">Wide</string>
++    <string name="ui_role_normal">Normal</string>
++    <string name="ui_role_tele">Tele</string>
++    <string name="ui_role_super_tele">Super-tele</string>
++    <string name="ui_role_front">Front</string>
++    <string name="ui_role_lens">Lens</string>
++    <string name="ui_mm_eq">mm eq</string>
++    <string name="ui_mm_lens">mm lens</string>
++    <string name="ui_camera_word">Camera</string>
 +</resources>
